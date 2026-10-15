@@ -1,6 +1,6 @@
 'use client'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { supabase, brl, type Produto } from '@/lib/supabase'
+import { supabase, brl, type Produto, type Categoria } from '@/lib/supabase'
 
 type ConsumoLinha = { estoque_id: string; nome: string; unidade: string; quantidade: number; custo_unit: number }
 type Item = { id: string; produto_id: string | null; descricao: string; quantidade: number; preco_unitario: number; valor_total: number; consumo?: ConsumoLinha[]; peso_g?: number; tempo_h?: number }
@@ -118,7 +118,7 @@ function Painel({ sessao, onLogout }: { sessao: Sessao; onLogout: () => void }) 
   const [equipe, setEquipe] = useState(false)
   const [cobrarId, setCobrarId] = useState<string | null>(null)
   const [zoom, setZoom] = useState<string | null>(null)
-  const [aba, setAba] = useState<'pedidos' | 'fila' | 'custos' | 'estoque'>('pedidos')
+  const [aba, setAba] = useState<'pedidos' | 'fila' | 'custos' | 'estoque' | 'catalogo'>('pedidos')
 
   const carregar = useCallback(async () => {
     setLoading(true); setErro('')
@@ -195,7 +195,7 @@ function Painel({ sessao, onLogout }: { sessao: Sessao; onLogout: () => void }) 
 
       <nav className="max-w-6xl mx-auto px-5 pt-4">
         <div className="inline-flex rounded-full bg-white border border-[#15153f]/10 p-1 gap-1">
-          {([['pedidos', 'Pedidos'], ['fila', 'Fila de produção'], ['custos', 'Custos'], ['estoque', 'Estoque']] as [string, string][]).map(([v, label]) => (
+          {([['pedidos', 'Pedidos'], ['fila', 'Fila de produção'], ['custos', 'Custos'], ['estoque', 'Estoque'], ['catalogo', 'Catálogo']] as [string, string][]).map(([v, label]) => (
             <button key={v} onClick={() => setAba(v as typeof aba)}
               className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${aba === v ? 'bg-[#15153f] text-white' : 'text-[#15153f]/60 hover:text-[#333389]'}`}>{label}</button>
           ))}
@@ -206,6 +206,7 @@ function Painel({ sessao, onLogout }: { sessao: Sessao; onLogout: () => void }) 
         {aba === 'fila' && <Fila pedidos={pedidos} onStatus={mudarStatus} onReload={carregar} loading={loading} impressoras={impAtivas} onImpressora={mudarImpressora} onGerenciar={dono ? () => setGerImpressoras(true) : undefined} cfg={cfgCusto} />}
         {aba === 'custos' && <Custos />}
         {aba === 'estoque' && <Estoque dono={dono} />}
+        {aba === 'catalogo' && <Catalogo dono={dono} />}
         {aba === 'pedidos' && <>
         <div className={`grid grid-cols-2 ${dono ? 'sm:grid-cols-4' : 'sm:grid-cols-3'} gap-3 mb-6`}>
           {dono && <CardM titulo="Receita (pagos)" valor={brl(metricas.receita)} />}
@@ -1144,6 +1145,214 @@ function NovoPedido({ produtos, impressoras, onClose, onSalvo, pedido }: { produ
           </button>
         </div>
       </div>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------- CATÁLOGO (produtos do site)
+type FormProd = {
+  id?: string; nome: string; descricao: string; preco: string; categoria_id: string
+  foto_url: string; sku: string; estoque: string; peso_g: string
+  comprimento_cm: string; largura_cm: string; altura_cm: string; ativo: boolean
+}
+const formVazio: FormProd = {
+  nome: '', descricao: '', preco: '', categoria_id: '', foto_url: '', sku: '',
+  estoque: '', peso_g: '100', comprimento_cm: '15', largura_cm: '11', altura_cm: '4', ativo: true,
+}
+
+function Catalogo({ dono }: { dono: boolean }) {
+  const [produtos, setProdutos] = useState<Produto[]>([])
+  const [categorias, setCategorias] = useState<Categoria[]>([])
+  const [form, setForm] = useState<FormProd | null>(null)
+  const [busca, setBusca] = useState('')
+  const [erro, setErro] = useState('')
+  const [salvando, setSalvando] = useState(false)
+  const [subindo, setSubindo] = useState(false)
+
+  const carregar = useCallback(async () => {
+    const [p, c] = await Promise.all([api('/api/admin/produtos'), api('/api/admin/categorias')])
+    if (p.ok) setProdutos(p.j.produtos as Produto[])
+    if (c.ok) setCategorias(c.j.categorias as Categoria[])
+  }, [])
+  useEffect(() => { carregar() }, [carregar])
+
+  const lista = useMemo(() => {
+    const q = busca.trim().toLowerCase()
+    return q ? produtos.filter(p => p.nome.toLowerCase().includes(q)) : produtos
+  }, [busca, produtos])
+
+  function abrirNovo() { setErro(''); setForm({ ...formVazio }) }
+  function abrirEditar(p: Produto) {
+    setErro('')
+    setForm({
+      id: p.id, nome: p.nome, descricao: p.descricao ?? '', preco: String(p.preco ?? ''),
+      categoria_id: p.categoria_id ?? '', foto_url: p.foto_url ?? '', sku: p.sku ?? '',
+      estoque: p.estoque == null ? '' : String(p.estoque), peso_g: String(p.peso_g ?? 100),
+      comprimento_cm: String(p.comprimento_cm ?? 15), largura_cm: String(p.largura_cm ?? 11),
+      altura_cm: String(p.altura_cm ?? 4), ativo: p.ativo,
+    })
+  }
+
+  async function enviarFoto(file: File) {
+    setSubindo(true); setErro('')
+    const fd = new FormData(); fd.append('file', file); fd.append('pasta', 'produtos')
+    const r = await fetch('/api/admin/upload', { method: 'POST', body: fd })
+    const j = await r.json().catch(() => ({}))
+    setSubindo(false)
+    if (!r.ok) { setErro((j.error as string) || 'falha no upload'); return }
+    setForm(f => f ? { ...f, foto_url: j.url as string } : f)
+  }
+
+  async function salvar() {
+    if (!form) return
+    if (form.nome.trim().length < 2) { setErro('nome muito curto'); return }
+    setSalvando(true); setErro('')
+    const payload = {
+      nome: form.nome.trim(), descricao: form.descricao.trim() || null,
+      preco: Number(form.preco) || 0, categoria_id: form.categoria_id || null,
+      foto_url: form.foto_url || null, sku: form.sku.trim() || null,
+      estoque: form.estoque === '' ? null : Number(form.estoque),
+      peso_g: Number(form.peso_g) || 0, comprimento_cm: Number(form.comprimento_cm) || 0,
+      largura_cm: Number(form.largura_cm) || 0, altura_cm: Number(form.altura_cm) || 0,
+      ativo: form.ativo,
+    }
+    const { ok, j } = form.id
+      ? await api('/api/admin/produtos/' + form.id, { method: 'PATCH', body: JSON.stringify(payload) })
+      : await api('/api/admin/produtos', { method: 'POST', body: JSON.stringify(payload) })
+    setSalvando(false)
+    if (!ok) { setErro((j.error as string) || 'erro ao salvar'); return }
+    setForm(null); carregar()
+  }
+
+  async function alternarAtivo(p: Produto) {
+    await api('/api/admin/produtos/' + p.id, { method: 'PATCH', body: JSON.stringify({ ativo: !p.ativo }) })
+    carregar()
+  }
+
+  async function excluir(p: Produto) {
+    if (!confirm(`Apagar "${p.nome}"? Isso remove do site.`)) return
+    const { ok, j } = await api('/api/admin/produtos/' + p.id, { method: 'DELETE' })
+    if (!ok) { setErro((j.error as string) || 'erro'); return }
+    carregar()
+  }
+
+  async function novaCategoria() {
+    const nome = prompt('Nome da nova categoria:')
+    if (!nome || nome.trim().length < 2) return
+    const { ok } = await api('/api/admin/categorias', { method: 'POST', body: JSON.stringify({ nome: nome.trim() }) })
+    if (ok) { const c = await api('/api/admin/categorias'); if (c.ok) setCategorias(c.j.categorias as Categoria[]) }
+  }
+
+  const up = (patch: Partial<FormProd>) => setForm(f => f ? { ...f, ...patch } : f)
+
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
+        <div>
+          <h2 className="text-lg font-black text-[#15153f]">Catálogo do site</h2>
+          <p className="text-xs text-[#15153f]/50">Cadastre fotos, preços e descrições. Produtos <b>ativos</b> aparecem na loja.</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <input value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar…"
+            className="px-3 py-2 border border-[#15153f]/10 rounded-full text-sm w-40" />
+          <button onClick={abrirNovo} className="rounded-full bg-[#15153f] text-white px-4 py-2 text-sm font-bold">+ Novo produto</button>
+        </div>
+      </div>
+
+      {erro && !form && <p className="text-sm text-red-600 mb-3">{erro}</p>}
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        {lista.map(p => (
+          <div key={p.id} className={`rounded-2xl border bg-white overflow-hidden ${p.ativo ? 'border-[#15153f]/10' : 'border-dashed border-[#15153f]/20 opacity-60'}`}>
+            <div className="aspect-square bg-[#f3f3f8] flex items-center justify-center overflow-hidden">
+              {p.foto_url
+                ? <img src={p.foto_url} alt={p.nome} className="w-full h-full object-cover" />
+                : <span className="text-[#15153f]/25 text-xs">sem foto</span>}
+            </div>
+            <div className="p-3">
+              <p className="font-bold text-sm text-[#15153f] leading-tight line-clamp-2">{p.nome}</p>
+              <p className="text-[#333389] font-black mt-1">{brl(p.preco)}</p>
+              <div className="flex items-center gap-2 mt-2 text-[11px]">
+                <button onClick={() => abrirEditar(p)} className="font-semibold text-[#333389]">editar</button>
+                <button onClick={() => alternarAtivo(p)} className="font-semibold text-[#15153f]/50">{p.ativo ? 'ocultar' : 'ativar'}</button>
+                {dono && <button onClick={() => excluir(p)} className="font-semibold text-[#15153f]/40 hover:text-red-600 ml-auto">apagar</button>}
+              </div>
+            </div>
+          </div>
+        ))}
+        {lista.length === 0 && <p className="text-sm text-[#15153f]/50 col-span-full">Nenhum produto. Clique em “+ Novo produto”.</p>}
+      </div>
+
+      {form && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-start justify-center overflow-auto p-4" onClick={() => setForm(null)}>
+          <div className="bg-white rounded-2xl w-full max-w-lg my-8 p-5" onClick={e => e.stopPropagation()}>
+            <h3 className="font-black text-[#15153f] mb-4">{form.id ? 'Editar produto' : 'Novo produto'}</h3>
+
+            <div className="flex gap-4 mb-4">
+              <div className="w-28 shrink-0">
+                <div className="aspect-square rounded-xl bg-[#f3f3f8] overflow-hidden flex items-center justify-center">
+                  {form.foto_url ? <img src={form.foto_url} className="w-full h-full object-cover" alt="" /> : <span className="text-[#15153f]/25 text-[11px]">sem foto</span>}
+                </div>
+                <label className="block mt-2 text-center text-[11px] font-bold text-[#333389] cursor-pointer">
+                  {subindo ? 'enviando…' : form.foto_url ? 'trocar foto' : 'subir foto'}
+                  <input type="file" accept="image/*" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) enviarFoto(f) }} />
+                </label>
+              </div>
+              <div className="flex-1 space-y-2">
+                <input value={form.nome} onChange={e => up({ nome: e.target.value })} placeholder="Nome do produto"
+                  className="w-full px-3 py-2 border border-[#15153f]/10 rounded-lg text-sm" />
+                <textarea value={form.descricao} onChange={e => up({ descricao: e.target.value })} placeholder="Descrição (aparece no site)" rows={3}
+                  className="w-full px-3 py-2 border border-[#15153f]/10 rounded-lg text-sm resize-none" />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 mb-2">
+              <label className="text-xs font-semibold text-[#15153f]/60">Preço (R$)
+                <input type="number" min={0} step={0.01} value={form.preco} onChange={e => up({ preco: e.target.value })}
+                  className="w-full mt-1 px-3 py-2 border border-[#15153f]/10 rounded-lg text-sm" />
+              </label>
+              <label className="text-xs font-semibold text-[#15153f]/60">Estoque <span className="font-normal">(vazio = sob encomenda)</span>
+                <input type="number" min={0} value={form.estoque} onChange={e => up({ estoque: e.target.value })}
+                  className="w-full mt-1 px-3 py-2 border border-[#15153f]/10 rounded-lg text-sm" />
+              </label>
+            </div>
+
+            <div className="mb-2">
+              <label className="text-xs font-semibold text-[#15153f]/60">Categoria</label>
+              <div className="flex gap-2 mt-1">
+                <select value={form.categoria_id} onChange={e => up({ categoria_id: e.target.value })}
+                  className="flex-1 px-3 py-2 border border-[#15153f]/10 rounded-lg text-sm bg-white">
+                  <option value="">— sem categoria —</option>
+                  {categorias.map(c => <option key={c.id} value={c.id}>{c.nome}</option>)}
+                </select>
+                <button type="button" onClick={novaCategoria} className="px-3 py-2 rounded-lg border border-[#15153f]/10 text-sm font-bold text-[#333389]">+ nova</button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-4 gap-2 mb-3">
+              <label className="text-[11px] font-semibold text-[#15153f]/50">Peso(g)
+                <input type="number" min={0} value={form.peso_g} onChange={e => up({ peso_g: e.target.value })} className="w-full mt-1 px-2 py-1.5 border border-[#15153f]/10 rounded text-sm" /></label>
+              <label className="text-[11px] font-semibold text-[#15153f]/50">Comp(cm)
+                <input type="number" min={0} value={form.comprimento_cm} onChange={e => up({ comprimento_cm: e.target.value })} className="w-full mt-1 px-2 py-1.5 border border-[#15153f]/10 rounded text-sm" /></label>
+              <label className="text-[11px] font-semibold text-[#15153f]/50">Larg(cm)
+                <input type="number" min={0} value={form.largura_cm} onChange={e => up({ largura_cm: e.target.value })} className="w-full mt-1 px-2 py-1.5 border border-[#15153f]/10 rounded text-sm" /></label>
+              <label className="text-[11px] font-semibold text-[#15153f]/50">Alt(cm)
+                <input type="number" min={0} value={form.altura_cm} onChange={e => up({ altura_cm: e.target.value })} className="w-full mt-1 px-2 py-1.5 border border-[#15153f]/10 rounded text-sm" /></label>
+            </div>
+
+            <label className="flex items-center gap-2 text-sm font-semibold text-[#15153f]/70 mb-4">
+              <input type="checkbox" checked={form.ativo} onChange={e => up({ ativo: e.target.checked })} />
+              Ativo (aparece no site)
+            </label>
+
+            {erro && <p className="text-sm text-red-600 mb-2">{erro}</p>}
+            <div className="flex gap-2 justify-end">
+              <button onClick={() => setForm(null)} className="px-4 py-2 rounded-full text-sm font-semibold text-[#15153f]/60">Cancelar</button>
+              <button onClick={salvar} disabled={salvando} className="px-5 py-2 rounded-full bg-[#15153f] text-white text-sm font-bold disabled:opacity-50">{salvando ? 'Salvando…' : 'Salvar'}</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
