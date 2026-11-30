@@ -115,6 +115,11 @@ export default function Carrinho() {
       {items.length > 0 && (
         <div className="fixed bottom-0 left-0 right-0 z-40 border-t-2 border-[#333389] bg-[#faf9f5] p-4">
           <div className="max-w-3xl mx-auto">
+            {subtotal < 300 && (
+              <div className="mb-2 rounded-lg bg-[#C9A86A]/15 text-[#15153f] text-xs font-semibold text-center py-1.5 px-2">
+                Faltam {brl(300 - subtotal)} para o frete grátis 🚚
+              </div>
+            )}
             <div className="flex justify-between text-lg font-extrabold text-[#333389]"><span>Subtotal</span><span>{brl(subtotal)}</span></div>
             {maisBarato && (
               <div className="flex justify-between text-sm text-[#6f6d86] mt-0.5">

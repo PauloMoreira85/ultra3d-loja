@@ -31,8 +31,15 @@ export default function Checkout() {
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState('')
 
-  const freteValor = entrega === 'retirada' ? 0 : (freteSel?.preco ?? 0)
-  const total = subtotal + freteValor
+  // Mesmas regras do servidor (/api/checkout) — a cobrança usa o valor do servidor.
+  const DESCONTO_PIX = 0.05
+  const FRETE_GRATIS_ACIMA = 300
+  const freteBruto = entrega === 'retirada' ? 0 : (freteSel?.preco ?? 0)
+  const freteGratis = entrega === 'entrega' && subtotal >= FRETE_GRATIS_ACIMA
+  const freteValor = freteGratis ? 0 : freteBruto
+  const descontoPix = forma === 'pix' ? Math.round(subtotal * DESCONTO_PIX * 100) / 100 : 0
+  const total = Math.max(0, subtotal - descontoPix + freteValor)
+  const faltaFreteGratis = entrega === 'entrega' && subtotal < FRETE_GRATIS_ACIMA ? FRETE_GRATIS_ACIMA - subtotal : 0
 
   async function buscarCep(v: string) {
     const c = v.replace(/\D/g, '')
@@ -162,7 +169,9 @@ export default function Checkout() {
         <div className="flex gap-2 mb-2">
           {([['pix', 'Pix'], ['boleto', 'Boleto'], ['cartao', 'Cartão']] as const).map(([v, l]) => (
             <button key={v} onClick={() => setForma(v)}
-              className={`flex-1 rounded-xl border px-3 py-2.5 text-sm font-bold transition ${forma === v ? 'border-[#C9A86A] bg-[#C9A86A]/10 text-[#15153f]' : 'border-[#15153f]/12 text-[#15153f]/60'}`}>{l}</button>
+              className={`flex-1 rounded-xl border px-3 py-2.5 text-sm font-bold transition ${forma === v ? 'border-[#C9A86A] bg-[#C9A86A]/10 text-[#15153f]' : 'border-[#15153f]/12 text-[#15153f]/60'}`}>
+              {l}{v === 'pix' && <span className="block text-[10px] font-bold text-[#2e7d32]">5% off</span>}
+            </button>
           ))}
         </div>
         <input value={cpf} onChange={e => setCpf(e.target.value)} inputMode="numeric" placeholder="CPF (necessário para emitir a nota)" className={inp} />
@@ -172,8 +181,19 @@ export default function Checkout() {
 
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#15153f]/10 bg-[#faf9f5]/95 backdrop-blur p-4">
         <div className="max-w-2xl mx-auto">
+          {faltaFreteGratis > 0 && (
+            <div className="mb-2 rounded-lg bg-[#C9A86A]/15 text-[#15153f] text-xs font-semibold text-center py-1.5 px-2">
+              Faltam {brl(faltaFreteGratis)} para o frete grátis 🚚
+            </div>
+          )}
           <div className="flex justify-between text-sm text-[#15153f]/70"><span>Subtotal</span><span>{brl(subtotal)}</span></div>
-          <div className="flex justify-between text-sm text-[#15153f]/70"><span>Frete</span><span>{entrega === 'retirada' ? 'grátis' : (freteSel ? brl(freteValor) : '—')}</span></div>
+          {descontoPix > 0 && (
+            <div className="flex justify-between text-sm text-[#2e7d32] font-semibold"><span>Desconto Pix (5%)</span><span>− {brl(descontoPix)}</span></div>
+          )}
+          <div className="flex justify-between text-sm text-[#15153f]/70">
+            <span>Frete</span>
+            <span>{entrega === 'retirada' ? 'grátis' : (freteGratis ? 'grátis' : (freteSel ? brl(freteValor) : '—'))}</span>
+          </div>
           <div className="flex justify-between text-lg font-extrabold text-[#15153f] mt-1"><span>Total</span><span>{brl(total)}</span></div>
           <button onClick={finalizar} disabled={enviando} className="mt-2 w-full rounded-xl bg-[#15153f] text-white font-bold px-4 py-3 hover:bg-[#333389] active:scale-95 transition disabled:opacity-50">
             {enviando ? 'gerando pagamento…' : `Pagar com ${forma === 'pix' ? 'Pix' : forma === 'boleto' ? 'boleto' : 'cartão'}`}

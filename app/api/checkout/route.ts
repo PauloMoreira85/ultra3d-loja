@@ -7,6 +7,10 @@ export const dynamic = 'force-dynamic'
 
 const dig = (s: string) => (s || '').replace(/\D/g, '')
 
+// Regras comerciais (fonte da verdade no servidor; a UI só reflete).
+const DESCONTO_PIX = 0.05          // 5% no Pix
+const FRETE_GRATIS_ACIMA = 300     // frete grátis p/ subtotal >= R$ 300 (entrega)
+
 type ItemIn = { produto_id: string; quantidade: number }
 type Body = {
   itens: ItemIn[]
@@ -43,13 +47,17 @@ export async function POST(req: Request) {
   if (!linhas.length) return NextResponse.json({ error: 'produtos indisponíveis' }, { status: 422 })
 
   const subtotal = linhas.reduce((s, l) => s + l.valor_total, 0)
-  const frete = retirada ? 0 : Number(b.frete?.preco || 0)
-  const total = subtotal + frete
+  // frete grátis acima do limite (só para entrega); retirada é sempre grátis
+  const freteBruto = retirada ? 0 : Number(b.frete?.preco || 0)
+  const frete = (!retirada && subtotal >= FRETE_GRATIS_ACIMA) ? 0 : freteBruto
+  // desconto no Pix sobre o subtotal (arredonda a 2 casas)
+  const descontoPix = b.forma === 'pix' ? Math.round(subtotal * DESCONTO_PIX * 100) / 100 : 0
+  const total = Math.max(0, subtotal - descontoPix + frete)
   const en = b.endereco ?? {}
 
   const { data: ped, error } = await service.from('pedidos').insert({
     origem: 'site', status: 'aguardando_pagamento', forma_pagamento: b.forma,
-    subtotal, frete, total,
+    subtotal, frete, total, desconto: descontoPix,
     cliente_nome: b.cliente.nome, cliente_telefone: b.cliente.telefone || null,
     cliente_email: b.cliente.email || null, cliente_cpf: dig(b.cliente.cpf),
     cep: retirada ? null : dig(en.cep || ''), rua: en.rua || null, numero: en.numero || null,
