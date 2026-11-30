@@ -501,12 +501,14 @@ function Custos() {
   const [salvandoCfg, setSalvandoCfg] = useState(false)
   const [msg, setMsg] = useState('')
 
+  const [erroCfg, setErroCfg] = useState('')
   const carregar = useCallback(async () => {
     const [{ ok, j }, prod] = await Promise.all([
       api('/api/admin/config-custos'),
       supabase.from('produtos').select('*').order('nome'),
     ])
-    if (ok) setCfg(j.config as ConfigCustos)
+    if (ok && j.config) setCfg(j.config as ConfigCustos)
+    else setErroCfg(String(j?.error || 'Não foi possível carregar os parâmetros de custo.'))
     setProdutos((prod.data ?? []) as Produto[])
   }, [])
   useEffect(() => { carregar() }, [carregar])
@@ -542,7 +544,13 @@ function Custos() {
     </label>
   )
 
-  if (!cfg) return <p className="text-[#15153f]/45 py-10 text-center">carregando…</p>
+  if (!cfg) return (
+    <div className="py-10 text-center">
+      {erroCfg
+        ? <p className="text-[#b7791f]">{erroCfg}<br /><button onClick={carregar} className="mt-3 underline font-semibold text-[#333389]">Tentar de novo</button></p>
+        : <p className="text-[#15153f]/45">carregando…</p>}
+    </div>
+  )
 
   return (
     <div>

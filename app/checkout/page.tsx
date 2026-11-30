@@ -1,9 +1,10 @@
 'use client'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Header from '@/components/Header'
 import { brl } from '@/lib/supabase'
 import { useCart } from '@/lib/cart'
+import { trackInitiateCheckout } from '@/lib/track'
 
 type Opcao = { id: number; nome: string; empresa: string; preco: number; prazo: number }
 
@@ -31,8 +32,21 @@ export default function Checkout() {
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState('')
 
-  const freteValor = entrega === 'retirada' ? 0 : (freteSel?.preco ?? 0)
-  const total = subtotal + freteValor
+  // Mesmas regras do servidor (/api/checkout) — a cobrança usa o valor do servidor.
+  const DESCONTO_PIX = 0.05
+  const FRETE_GRATIS_ACIMA = 300
+  const freteBruto = entrega === 'retirada' ? 0 : (freteSel?.preco ?? 0)
+  const freteGratis = entrega === 'entrega' && subtotal >= FRETE_GRATIS_ACIMA
+  const freteValor = freteGratis ? 0 : freteBruto
+  const descontoPix = forma === 'pix' ? Math.round(subtotal * DESCONTO_PIX * 100) / 100 : 0
+  const total = Math.max(0, subtotal - descontoPix + freteValor)
+  const faltaFreteGratis = entrega === 'entrega' && subtotal < FRETE_GRATIS_ACIMA ? FRETE_GRATIS_ACIMA - subtotal : 0
+
+  // InitiateCheckout uma vez, quando há itens
+  useEffect(() => {
+    if (items.length) trackInitiateCheckout(items.map(x => ({ id: x.produto.id, nome: x.produto.nome, preco: x.produto.preco, qtd: x.qtd })), subtotal)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   async function buscarCep(v: string) {
     const c = v.replace(/\D/g, '')
@@ -104,17 +118,8 @@ export default function Checkout() {
           ))}
         </section>
 
-        {/* dados */}
-        <h2 className="font-bold text-[#15153f] mb-2">Seus dados</h2>
-        <div className="grid sm:grid-cols-2 gap-2 mb-5">
-          <input value={nome} onChange={e => setNome(e.target.value)} placeholder="Nome completo" className={inp} />
-          <input value={tel} onChange={e => setTel(e.target.value)} placeholder="WhatsApp / telefone" className={inp} />
-          <input value={email} onChange={e => setEmail(e.target.value)} placeholder="E-mail" className={inp} />
-          <input value={cpf} onChange={e => setCpf(e.target.value)} placeholder="CPF" className={inp} />
-        </div>
-
-        {/* entrega */}
-        <h2 className="font-bold text-[#15153f] mb-2">Entrega</h2>
+        {/* 1) ENTREGA primeiro — frete antes de pedir dados */}
+        <h2 className="font-bold text-[#15153f] mb-2">1. Entrega</h2>
         <div className="flex gap-2 mb-3">
           {(['entrega', 'retirada'] as const).map(op => (
             <button key={op} onClick={() => setEntrega(op)}
@@ -126,7 +131,23 @@ export default function Checkout() {
 
         {entrega === 'entrega' && (
           <div className="space-y-2 mb-5">
-            <input value={cep} onChange={e => setCep(e.target.value)} onBlur={e => buscarCep(e.target.value)} placeholder="CEP" className={inp} />
+            {/* CEP primeiro → busca endereço e cota frete */}
+            <input value={cep} onChange={e => setCep(e.target.value)} onBlur={e => buscarCep(e.target.value)} inputMode="numeric" placeholder="CEP (buscamos seu endereço e o frete)" className={inp} />
+
+            {cotando && <p className="text-sm text-[#15153f]/50">buscando endereço e calculando frete…</p>}
+            {opcoes.length > 0 && (
+              <div className="space-y-1.5">
+                {opcoes.map(o => (
+                  <label key={o.id} className={`flex items-center justify-between rounded-lg border px-3 py-2 cursor-pointer ${freteSel?.id === o.id ? 'border-[#C9A86A] bg-[#C9A86A]/5' : 'border-[#15153f]/12'}`}>
+                    <span className="text-sm"><input type="radio" checked={freteSel?.id === o.id} onChange={() => setFreteSel(o)} className="mr-2" />{o.empresa} {o.nome} <span className="text-[#15153f]/45">· {o.prazo} dias úteis</span></span>
+                    <span className="font-bold text-[#333389]">{brl(o.preco)}</span>
+                  </label>
+                ))}
+              </div>
+            )}
+            {freteMsg && <p className="text-xs text-[#b7791f]">{freteMsg}</p>}
+
+            {/* endereço (preenchido pelo CEP; editável) */}
             <div className="grid grid-cols-3 gap-2">
               <input value={rua} onChange={e => setRua(e.target.value)} placeholder="Rua" className={`${inp} col-span-2`} />
               <input value={numero} onChange={e => setNumero(e.target.value)} placeholder="Nº" className={inp} />
@@ -139,38 +160,47 @@ export default function Checkout() {
               <input value={cidade} onChange={e => setCidade(e.target.value)} placeholder="Cidade" className={`${inp} col-span-2`} />
               <input value={uf} onChange={e => setUf(e.target.value)} placeholder="UF" maxLength={2} className={inp} />
             </div>
-
-            {cotando && <p className="text-sm text-[#15153f]/50">calculando frete…</p>}
-            {opcoes.length > 0 && (
-              <div className="space-y-1.5">
-                {opcoes.map(o => (
-                  <label key={o.id} className={`flex items-center justify-between rounded-lg border px-3 py-2 cursor-pointer ${freteSel?.id === o.id ? 'border-[#C9A86A] bg-[#C9A86A]/5' : 'border-[#15153f]/12'}`}>
-                    <span className="text-sm"><input type="radio" checked={freteSel?.id === o.id} onChange={() => setFreteSel(o)} className="mr-2" />{o.empresa} {o.nome} <span className="text-[#15153f]/45">· {o.prazo} dias úteis</span></span>
-                    <span className="font-bold text-[#333389]">{brl(o.preco)}</span>
-                  </label>
-                ))}
-              </div>
-            )}
-            {freteMsg && <p className="text-xs text-[#b7791f]">{freteMsg}</p>}
           </div>
         )}
 
-        {/* pagamento */}
-        <h2 className="font-bold text-[#15153f] mb-2">Pagamento</h2>
-        <div className="flex gap-2 mb-5">
-          {([['pix', 'Pix'], ['boleto', 'Boleto'], ['cartao', 'Cartão']] as const).map(([v, l]) => (
-            <button key={v} onClick={() => setForma(v)}
-              className={`flex-1 rounded-xl border px-3 py-2.5 text-sm font-bold transition ${forma === v ? 'border-[#C9A86A] bg-[#C9A86A]/10 text-[#15153f]' : 'border-[#15153f]/12 text-[#15153f]/60'}`}>{l}</button>
-          ))}
+        {/* 2) DADOS */}
+        <h2 className="font-bold text-[#15153f] mb-2">2. Seus dados</h2>
+        <div className="grid sm:grid-cols-2 gap-2 mb-2">
+          <input value={nome} onChange={e => setNome(e.target.value)} placeholder="Nome completo" className={inp} />
+          <input value={tel} onChange={e => setTel(e.target.value)} placeholder="WhatsApp / telefone" className={inp} />
+          <input value={email} onChange={e => setEmail(e.target.value)} placeholder="E-mail" className={`${inp} sm:col-span-2`} />
         </div>
 
-        {erro && <p className="text-sm text-red-600 mb-3">{erro}</p>}
+        {/* 3) PAGAMENTO — CPF só aqui, pois é exigido pela nota/cobrança */}
+        <h2 className="font-bold text-[#15153f] mb-2 mt-5">3. Pagamento</h2>
+        <div className="flex gap-2 mb-2">
+          {([['pix', 'Pix'], ['boleto', 'Boleto'], ['cartao', 'Cartão']] as const).map(([v, l]) => (
+            <button key={v} onClick={() => setForma(v)}
+              className={`flex-1 rounded-xl border px-3 py-2.5 text-sm font-bold transition ${forma === v ? 'border-[#C9A86A] bg-[#C9A86A]/10 text-[#15153f]' : 'border-[#15153f]/12 text-[#15153f]/60'}`}>
+              {l}{v === 'pix' && <span className="block text-[10px] font-bold text-[#2e7d32]">5% off</span>}
+            </button>
+          ))}
+        </div>
+        <input value={cpf} onChange={e => setCpf(e.target.value)} inputMode="numeric" placeholder="CPF (necessário para emitir a nota)" className={inp} />
+
+        {erro && <p className="text-sm text-red-600 mb-3 mt-3">{erro}</p>}
       </main>
 
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#15153f]/10 bg-[#faf9f5]/95 backdrop-blur p-4">
         <div className="max-w-2xl mx-auto">
+          {faltaFreteGratis > 0 && (
+            <div className="mb-2 rounded-lg bg-[#C9A86A]/15 text-[#15153f] text-xs font-semibold text-center py-1.5 px-2">
+              Faltam {brl(faltaFreteGratis)} para o frete grátis 🚚
+            </div>
+          )}
           <div className="flex justify-between text-sm text-[#15153f]/70"><span>Subtotal</span><span>{brl(subtotal)}</span></div>
-          <div className="flex justify-between text-sm text-[#15153f]/70"><span>Frete</span><span>{entrega === 'retirada' ? 'grátis' : (freteSel ? brl(freteValor) : '—')}</span></div>
+          {descontoPix > 0 && (
+            <div className="flex justify-between text-sm text-[#2e7d32] font-semibold"><span>Desconto Pix (5%)</span><span>− {brl(descontoPix)}</span></div>
+          )}
+          <div className="flex justify-between text-sm text-[#15153f]/70">
+            <span>Frete</span>
+            <span>{entrega === 'retirada' ? 'grátis' : (freteGratis ? 'grátis' : (freteSel ? brl(freteValor) : '—'))}</span>
+          </div>
           <div className="flex justify-between text-lg font-extrabold text-[#15153f] mt-1"><span>Total</span><span>{brl(total)}</span></div>
           <button onClick={finalizar} disabled={enviando} className="mt-2 w-full rounded-xl bg-[#15153f] text-white font-bold px-4 py-3 hover:bg-[#333389] active:scale-95 transition disabled:opacity-50">
             {enviando ? 'gerando pagamento…' : `Pagar com ${forma === 'pix' ? 'Pix' : forma === 'boleto' ? 'boleto' : 'cartão'}`}
