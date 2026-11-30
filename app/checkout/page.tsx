@@ -48,6 +48,13 @@ export default function Checkout() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Máscara 00000-000 (no máximo 8 dígitos). Ao completar 8, busca endereço + frete.
+  function onCep(v: string) {
+    const d = v.replace(/\D/g, '').slice(0, 8)
+    setCep(d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d)
+    if (d.length === 8) buscarCep(d)
+  }
+
   async function buscarCep(v: string) {
     const c = v.replace(/\D/g, '')
     if (c.length !== 8) return
@@ -132,7 +139,7 @@ export default function Checkout() {
         {entrega === 'entrega' && (
           <div className="space-y-2 mb-5">
             {/* CEP primeiro → busca endereço e cota frete */}
-            <input value={cep} onChange={e => setCep(e.target.value)} onBlur={e => buscarCep(e.target.value)} inputMode="numeric" placeholder="CEP (buscamos seu endereço e o frete)" className={inp} />
+            <input value={cep} onChange={e => onCep(e.target.value)} onBlur={e => buscarCep(e.target.value)} inputMode="numeric" maxLength={9} placeholder="CEP (buscamos seu endereço e o frete)" className={inp} />
 
             {cotando && <p className="text-sm text-[#15153f]/50">buscando endereço e calculando frete…</p>}
             {opcoes.length > 0 && (

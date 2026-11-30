@@ -84,9 +84,10 @@ export default function Carrinho() {
               <div className="flex gap-2">
                 <input
                   value={cep}
-                  onChange={e => setCep(e.target.value)}
+                  onChange={e => { const d = e.target.value.replace(/\D/g, '').slice(0, 8); setCep(d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d) }}
                   onKeyDown={e => { if (e.key === 'Enter') cotarFrete() }}
                   inputMode="numeric"
+                  maxLength={9}
                   placeholder="Digite seu CEP"
                   className="flex-1 rounded-lg border border-[#15153f]/15 px-3 py-2.5 outline-none focus:border-[#C9A86A]"
                 />

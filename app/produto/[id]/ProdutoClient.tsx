@@ -17,8 +17,24 @@ export default function ProdutoClient({ produto, categoriaNome }: { produto: Pro
     trackViewContent({ id: produto.id, nome: produto.nome, categoria: categoriaNome, preco: produto.preco })
   }, [produto.id, produto.nome, produto.preco, categoriaNome])
 
+  // Esc fecha a foto ampliada
+  useEffect(() => {
+    if (!zoom) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setZoom(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [zoom])
+
   const dims = [produto.comprimento_cm, produto.largura_cm, produto.altura_cm].filter(v => v != null && v > 0)
   const medida = dims.length === 3 ? `${produto.comprimento_cm} × ${produto.largura_cm} × ${produto.altura_cm} cm` : null
+
+  // Cuidados específicos por categoria (evita "use um recipiente" numa luminária).
+  const cat = (categoriaNome || '').toLowerCase()
+  const cuidados = cat.includes('lumin')
+    ? 'Peça impressa em 3D sob demanda. Use lâmpada LED (baixo calor) e evite deixar no sol direto por longos períodos. Limpe com pano seco ou levemente úmido.'
+    : cat.includes('vaso')
+    ? 'Peça impressa em 3D sob demanda. Para plantas, use um copo ou recipiente interno para a água — a peça é decorativa e não é 100% estanque. Evite sol forte e calor; limpe com pano úmido.'
+    : 'Peça impressa em 3D sob demanda. Evite sol forte e fontes de calor (carro fechado, lava-louças). Limpe com um pano seco ou levemente úmido.'
 
   function adicionar() {
     add(produto)
@@ -95,7 +111,7 @@ export default function ProdutoClient({ produto, categoriaNome }: { produto: Pro
             {/* cuidados */}
             <div className="mt-7 rounded-xl bg-white border border-[#15153f]/8 p-4 text-sm text-[#15153f]/70 leading-relaxed">
               <div className="font-bold text-[#15153f] mb-1">Cuidados</div>
-              Peça impressa em 3D sob demanda. Evite sol forte e calor (carro fechado, lava-louças). Limpe com pano úmido. Para vasos, use um recipiente interno para plantas com água.
+              {cuidados}
             </div>
           </div>
         </div>
