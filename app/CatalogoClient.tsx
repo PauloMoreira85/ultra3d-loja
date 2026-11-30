@@ -1,15 +1,13 @@
 'use client'
-import { useState } from 'react'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import { brl, esgotado, type Produto, type Categoria } from '@/lib/supabase'
 import { useCart } from '@/lib/cart'
 
 // Recebe o catálogo já carregado no servidor (ISR) e cuida só da parte interativa:
-// carrinho, zoom de foto e navegação por categoria. `demo` sinaliza catálogo de exemplo.
+// carrinho e navegação por categoria. `demo` sinaliza catálogo de exemplo.
 export default function CatalogoClient({ cats, prods, demo }: { cats: Categoria[]; prods: Produto[]; demo: boolean }) {
   const { add, count, items } = useCart()
-  const [zoom, setZoom] = useState<string | null>(null)
 
   const total = items.reduce((s, x) => s + x.produto.preco * x.qtd, 0)
   const comProdutos = cats.filter(c => prods.some(p => p.categoria_id === c.id))
@@ -63,14 +61,14 @@ export default function CatalogoClient({ cats, prods, demo }: { cats: Categoria[
                   const out = esgotado(p)
                   return (
                     <div key={p.id} className={`group rounded-2xl bg-white border border-[#15153f]/8 overflow-hidden flex flex-col transition hover:shadow-[0_18px_40px_-20px_rgba(21,21,63,0.35)] hover:-translate-y-1 ${out ? 'opacity-60' : ''}`}>
-                      <div className="aspect-square bg-gradient-to-br from-[#f0eee6] to-[#e6e3d8] grid place-items-center overflow-hidden">
+                      <Link href={`/produto/${p.id}`} className="aspect-square bg-gradient-to-br from-[#f0eee6] to-[#e6e3d8] grid place-items-center overflow-hidden" aria-label={p.nome}>
                         {p.foto_url
                           // eslint-disable-next-line @next/next/no-img-element
-                          ? <img src={p.foto_url} alt={p.nome} loading="lazy" onClick={() => p.foto_url && setZoom(p.foto_url)} className={`h-full w-full object-cover cursor-zoom-in transition duration-500 group-hover:scale-105 ${out ? 'grayscale' : ''}`} />
+                          ? <img src={p.foto_url} alt={p.nome} loading="lazy" className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${out ? 'grayscale' : ''}`} />
                           : <span className="serif text-4xl text-[#C9A86A]/50">3D</span>}
-                      </div>
+                      </Link>
                       <div className="p-4 flex flex-col flex-1">
-                        <div className="font-bold leading-snug text-[#15153f] text-[15px]">{p.nome}</div>
+                        <Link href={`/produto/${p.id}`} className="font-bold leading-snug text-[#15153f] text-[15px] hover:text-[#333389] transition">{p.nome}</Link>
                         {p.descricao && <div className="text-xs text-[#15153f]/55 mt-1 line-clamp-2 leading-relaxed">{p.descricao}</div>}
                         <div className="mt-3 pt-3 border-t border-[#15153f]/8 flex items-center justify-between gap-2">
                           <span className="serif text-lg font-bold text-[#333389]">{brl(p.preco)}</span>
@@ -97,13 +95,6 @@ export default function CatalogoClient({ cats, prods, demo }: { cats: Categoria[
         </div>
       )}
 
-      {zoom && (
-        <div className="fixed inset-0 z-[60] bg-black/90 grid place-items-center p-4" onClick={() => setZoom(null)}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={zoom} alt="" className="max-w-full max-h-full rounded-2xl" />
-          <button aria-label="Fechar" className="absolute top-4 right-6 text-white text-4xl leading-none">×</button>
-        </div>
-      )}
     </>
   )
 }
