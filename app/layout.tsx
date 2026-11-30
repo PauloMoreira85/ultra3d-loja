@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { CartProvider } from '@/lib/cart'
 import WhatsAppButton from '@/components/WhatsAppButton'
+import Analytics from '@/components/Analytics'
 
 export const metadata: Metadata = {
   title: 'Ultra 3D Brasil — Loja de impressão 3D',
@@ -13,6 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className="h-full">
       <body className="min-h-full bg-[#faf9f5] text-[#333389]">
+        <Analytics />
         <CartProvider>{children}</CartProvider>
         <WhatsAppButton />
         <footer className="border-t border-[#E7DFCF] mt-8 py-7 px-4">

@@ -1,9 +1,10 @@
 'use client'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Header from '@/components/Header'
 import { brl } from '@/lib/supabase'
 import { useCart } from '@/lib/cart'
+import { trackInitiateCheckout } from '@/lib/track'
 
 type Opcao = { id: number; nome: string; empresa: string; preco: number; prazo: number }
 
@@ -40,6 +41,12 @@ export default function Checkout() {
   const descontoPix = forma === 'pix' ? Math.round(subtotal * DESCONTO_PIX * 100) / 100 : 0
   const total = Math.max(0, subtotal - descontoPix + freteValor)
   const faltaFreteGratis = entrega === 'entrega' && subtotal < FRETE_GRATIS_ACIMA ? FRETE_GRATIS_ACIMA - subtotal : 0
+
+  // InitiateCheckout uma vez, quando há itens
+  useEffect(() => {
+    if (items.length) trackInitiateCheckout(items.map(x => ({ id: x.produto.id, nome: x.produto.nome, preco: x.produto.preco, qtd: x.qtd })), subtotal)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   async function buscarCep(v: string) {
     const c = v.replace(/\D/g, '')

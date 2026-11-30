@@ -1,8 +1,9 @@
 'use client'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams } from 'next/navigation'
 import Header from '@/components/Header'
 import { brl } from '@/lib/supabase'
+import { trackPurchase } from '@/lib/track'
 
 type Pedido = {
   codigo: number; status: string; total: number; subtotal: number; frete: number; forma_pagamento: string | null
@@ -45,6 +46,15 @@ export default function PedidoPage() {
       return () => clearInterval(t)
     }
   }, [p, carregar])
+
+  // Purchase: dispara uma única vez quando o pagamento é confirmado
+  const compraEnviada = useRef(false)
+  useEffect(() => {
+    if (p && p.status === 'pago' && !compraEnviada.current) {
+      compraEnviada.current = true
+      trackPurchase(String(id), Number(p.total), itens.map(it => ({ id: it.descricao, nome: it.descricao, preco: it.valor_total / Math.max(1, it.quantidade), qtd: it.quantidade })))
+    }
+  }, [p, itens, id])
 
   const copiar = (t: string) => navigator.clipboard?.writeText(t)
 

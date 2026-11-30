@@ -1,10 +1,11 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import { brl, esgotado, type Produto } from '@/lib/supabase'
 import { useCart } from '@/lib/cart'
+import { trackViewContent, trackAddToCart } from '@/lib/track'
 
 export default function ProdutoClient({ produto, categoriaNome }: { produto: Produto; categoriaNome: string | null }) {
   const { add, count } = useCart()
@@ -12,11 +13,16 @@ export default function ProdutoClient({ produto, categoriaNome }: { produto: Pro
   const [zoom, setZoom] = useState(false)
   const out = esgotado(produto)
 
+  useEffect(() => {
+    trackViewContent({ id: produto.id, nome: produto.nome, categoria: categoriaNome, preco: produto.preco })
+  }, [produto.id, produto.nome, produto.preco, categoriaNome])
+
   const dims = [produto.comprimento_cm, produto.largura_cm, produto.altura_cm].filter(v => v != null && v > 0)
   const medida = dims.length === 3 ? `${produto.comprimento_cm} × ${produto.largura_cm} × ${produto.altura_cm} cm` : null
 
   function adicionar() {
     add(produto)
+    trackAddToCart({ id: produto.id, nome: produto.nome, categoria: categoriaNome, preco: produto.preco })
     setAdd0k(true)
     setTimeout(() => setAdd0k(false), 2000)
   }

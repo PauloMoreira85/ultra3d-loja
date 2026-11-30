@@ -3,11 +3,13 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import { brl, esgotado, type Produto, type Categoria } from '@/lib/supabase'
 import { useCart } from '@/lib/cart'
+import { trackAddToCart } from '@/lib/track'
 
 // Recebe o catálogo já carregado no servidor (ISR) e cuida só da parte interativa:
 // carrinho e navegação por categoria. `demo` sinaliza catálogo de exemplo.
 export default function CatalogoClient({ cats, prods, demo }: { cats: Categoria[]; prods: Produto[]; demo: boolean }) {
   const { add, count, items } = useCart()
+  const adicionar = (p: Produto) => { add(p); trackAddToCart({ id: p.id, nome: p.nome, preco: p.preco }) }
 
   const total = items.reduce((s, x) => s + x.produto.preco * x.qtd, 0)
   const comProdutos = cats.filter(c => prods.some(p => p.categoria_id === c.id))
@@ -74,7 +76,7 @@ export default function CatalogoClient({ cats, prods, demo }: { cats: Categoria[
                           <span className="serif text-lg font-bold text-[#333389]">{brl(p.preco)}</span>
                           {out
                             ? <span className="text-[11px] font-bold text-[#15153f]/40">Esgotado</span>
-                            : <button onClick={() => add(p)} className="rounded-full bg-[#C9A86A] text-[#15153f] font-bold px-3.5 py-1.5 text-sm hover:bg-[#b8955a] active:scale-95 transition">Adicionar</button>}
+                            : <button onClick={() => adicionar(p)} className="rounded-full bg-[#C9A86A] text-[#15153f] font-bold px-3.5 py-1.5 text-sm hover:bg-[#b8955a] active:scale-95 transition">Adicionar</button>}
                         </div>
                       </div>
                     </div>
