@@ -1,6 +1,7 @@
 import { fetchCatalogo } from '@/lib/supabaseServer'
 import { demoCategorias, demoProdutos } from '@/lib/demo'
 import CatalogoClient from './CatalogoClient'
+import BannerNatal from '@/components/BannerNatal'
 
 // Catálogo renderizado no servidor com ISR: a página chega pronta ao navegador
 // (sem "Carregando…"), e revalida periodicamente para refletir mudanças do admin.
@@ -15,5 +16,5 @@ export default async function Catalogo() {
   } catch {
     cats = demoCategorias; prods = demoProdutos; demo = true
   }
-  return <CatalogoClient cats={cats} prods={prods} demo={demo} />
+  return <><BannerNatal /><CatalogoClient cats={cats} prods={prods} demo={demo} /></>
 }
