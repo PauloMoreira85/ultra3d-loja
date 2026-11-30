@@ -1,4 +1,5 @@
 'use client'
+import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import Header from '@/components/Header'
@@ -8,6 +9,7 @@ import { useCart } from '@/lib/cart'
 export default function Carrinho() {
   const { items, setQtd, remove } = useCart()
   const router = useRouter()
+  const [indo, setIndo] = useState(false)
   const subtotal = items.reduce((s, x) => s + x.produto.preco * x.qtd, 0)
 
   return (
@@ -49,7 +51,14 @@ export default function Carrinho() {
         <div className="fixed bottom-0 left-0 right-0 z-40 border-t-2 border-[#333389] bg-[#faf9f5] p-4">
           <div className="max-w-3xl mx-auto">
             <div className="flex justify-between text-lg font-extrabold text-[#333389]"><span>Subtotal</span><span>{brl(subtotal)}</span></div>
-            <button onClick={() => router.push('/checkout')} className="mt-3 w-full rounded-xl bg-[#15153f] text-white font-bold px-4 py-3 hover:bg-[#333389] active:scale-95 transition">Finalizar compra →</button>
+            <button
+              onClick={() => { setIndo(true); router.push('/checkout') }}
+              disabled={indo}
+              className="mt-3 w-full flex items-center justify-center gap-2 rounded-xl bg-[#15153f] text-white font-bold px-4 py-3 hover:bg-[#333389] active:scale-95 transition disabled:opacity-80 disabled:active:scale-100"
+            >
+              {indo && <span className="h-4 w-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />}
+              {indo ? 'Indo para o pagamento…' : 'Finalizar compra →'}
+            </button>
             <p className="text-center text-[11px] text-[#6f6d86] mt-2">Frete calculado no próximo passo · pagamento por Pix, boleto ou cartão.</p>
           </div>
         </div>
