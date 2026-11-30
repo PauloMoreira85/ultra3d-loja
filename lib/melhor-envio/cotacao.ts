@@ -34,8 +34,33 @@ export async function cotarFrete(cepDestino: string, itens: ItemFrete[]): Promis
     '/me/shipment/calculate', { method: 'POST', body: JSON.stringify({ from: { postal_code: cepOrigem }, to: { postal_code: cepDest }, products }) },
   )
 
-  return resp
+  const todas = resp
     .filter(s => !s.error && s.price)
     .map(s => ({ id: s.id, nome: s.name, empresa: s.company?.name ?? '', preco: parseFloat(s.price as string), prazo: s.delivery_time ?? 0 }))
     .sort((a, b) => a.preco - b.preco)
+
+  return curar(todas)
+}
+
+/**
+ * Enxuga a lista para no máximo 4 opções que convertem melhor:
+ * a mais barata, a mais rápida e uma dos Correios (confiança), sem repetir.
+ * Com 4 ou menos opções, devolve todas.
+ */
+function curar(ops: OpcaoFrete[]): OpcaoFrete[] {
+  if (ops.length <= 4) return ops
+  const escolhidas: OpcaoFrete[] = []
+  const add = (o?: OpcaoFrete) => { if (o && !escolhidas.some(e => e.id === o.id)) escolhidas.push(o) }
+
+  const maisBarata = ops[0]                                   // já ordenado por preço
+  const maisRapida = [...ops].sort((a, b) => a.prazo - b.prazo || a.preco - b.preco)[0]
+  const correios = ops.find(o => /correios/i.test(o.empresa)) // SEDEX/PAC mais barato
+
+  add(maisBarata)
+  add(maisRapida)
+  add(correios)
+  // completa até 4 com as próximas mais baratas
+  for (const o of ops) { if (escolhidas.length >= 4) break; add(o) }
+
+  return escolhidas.sort((a, b) => a.preco - b.preco)
 }
