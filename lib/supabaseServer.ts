@@ -17,6 +17,7 @@ export async function fetchCatalogo(): Promise<{ cats: Categoria[]; prods: Produ
     sb.from('categorias').select('*').eq('ativo', true).order('ordem'),
     sb.from('produtos').select('*').eq('ativo', true).order('ordem'),
   ])
+  if (c.error || p.error) throw Error("Falha ao ler o catálogo")
   return { cats: (c.data ?? []) as Categoria[], prods: (p.data ?? []) as Produto[] }
 }
 

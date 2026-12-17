@@ -1,5 +1,5 @@
 import { fetchCatalogo } from '@/lib/supabaseServer'
-import { demoCategorias, demoProdutos } from '@/lib/demo'
+import acervo from '@/lib/colecoes.json'
 import CatalogoClient from './CatalogoClient'
 import BannerNatal from '@/components/BannerNatal'
 
@@ -8,13 +8,7 @@ import BannerNatal from '@/components/BannerNatal'
 export const revalidate = 120 // segundos
 
 export default async function Catalogo() {
-  let cats, prods, demo = false
-  try {
-    const data = await fetchCatalogo()
-    if (data.prods.length === 0) { cats = demoCategorias; prods = demoProdutos; demo = true }
-    else { cats = data.cats; prods = data.prods }
-  } catch {
-    cats = demoCategorias; prods = demoProdutos; demo = true
-  }
-  return <><BannerNatal /><CatalogoClient cats={cats} prods={prods} demo={demo} /></>
+  const { cats, prods } = await fetchCatalogo()
+  const giros = new Map(acervo.rows.map(p=>[p.id,p.parcial ? 'partial' : 'full']))
+  return <><BannerNatal /><CatalogoClient cats={cats} prods={prods.map(p=>({...p,giro:giros.get(p.id)}))} /></>
 }
