@@ -46,12 +46,16 @@ export default function ProdutoClient({ produto, categoriaNome, midia }: { midia
           {categoriaNome && <> <span className="mx-1">/</span> <span>{categoriaNome}</span></>}
         </nav>
 
+        <div className="lg:hidden mb-6">
+          <h1 className="text-3xl font-semibold">{produto.nome}</h1>
+          <div className="mt-2 font-bold">{consulta ? 'Sob consulta' : brl(produto.preco)}</div>
+        </div>
         <div className="grid lg:grid-cols-[2fr_1fr] gap-8">
           <Galeria produto={produto} midia={midia}/>
           {/* info */}
           <div>
-            {categoriaNome && <span className="inline-block text-[11px] tracking-[0.22em] uppercase font-semibold text-[#C9A86A]">{categoriaNome}</span>}
-            <h1 className="serif text-3xl sm:text-4xl font-semibold text-[#15153f] mt-2 leading-tight">{produto.nome}</h1>
+            {categoriaNome && <span className="hidden lg:inline-block text-[11px] tracking-[0.22em] uppercase font-semibold text-[#C9A86A]">{categoriaNome}</span>}
+            <h1 className="hidden lg:block serif text-3xl sm:text-4xl font-semibold text-[#15153f] mt-2 leading-tight">{produto.nome}</h1>
             <div className="serif text-3xl font-bold text-[#333389] mt-4">{consulta ? 'Sob consulta' : brl(produto.preco)}</div>
 
             {produto.descricao && <p className="mt-4 text-[15px] text-[#15153f]/70 leading-relaxed">{produto.descricao}</p>}
@@ -59,13 +63,13 @@ export default function ProdutoClient({ produto, categoriaNome, midia }: { midia
             {/* ficha */}
             <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
               {medida && (
-                <div><dt className="text-[#15153f]/45">Medidas</dt><dd className="font-semibold text-[#15153f]">{medida}</dd></div>
+                <div><dt className="text-[#15153f]/45">Medidas de envio</dt><dd className="font-semibold text-[#15153f]">{medida}</dd></div>
               )}
               {produto.material && (
                 <div><dt className="text-[#15153f]/45">Material</dt><dd className="font-semibold text-[#15153f]">{produto.material}</dd></div>
               )}
               {produto.peso_g != null && produto.peso_g > 0 && (
-                <div><dt className="text-[#15153f]/45">Peso</dt><dd className="font-semibold text-[#15153f]">{produto.peso_g} g</dd></div>
+                <div><dt className="text-[#15153f]/45">Peso de envio</dt><dd className="font-semibold text-[#15153f]">{produto.peso_g} g</dd></div>
               )}
               <div>
                 <dt className="text-[#15153f]/45">Prazo de produção</dt>
