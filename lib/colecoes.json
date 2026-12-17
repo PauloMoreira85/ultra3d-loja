@@ -1,0 +1,1515 @@
+{
+  "categorias": [
+    {
+      "nome": "Utilidades",
+      "id": "dc634cab-ff79-408a-80a8-5ae335548bf7",
+      "ordem": 90
+    },
+    {
+      "nome": "Natal",
+      "id": "49f0df24-0817-4194-9714-cae39e01c0f3",
+      "ordem": 91
+    },
+    {
+      "nome": "Chaveiros",
+      "id": "62263832-89a1-45ad-8d85-45545f5e52fb",
+      "ordem": 92
+    },
+    {
+      "nome": "Futebol",
+      "id": "2635bfab-001c-45f9-a5c6-926007eb891e",
+      "ordem": 93
+    }
+  ],
+  "rows": [
+    {
+      "id": "b786c698-beda-4b94-b3f4-5d0fbd36ea50",
+      "nome": "Vaso Vórtice Alto",
+      "de": "Nova pasta",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-nova-pasta.webp",
+      "fotos": []
+    },
+    {
+      "id": "0b4dcda7-1444-4d62-abf5-732f8406a391",
+      "nome": "Vaso Vortícia",
+      "de": "Vaso Vorticia",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vase-vorticia.webp",
+      "fotos": [
+        "/fotos/vasos-vase-vorticia-foto-2.webp",
+        "/fotos/vasos-vase-vorticia-foto-3.webp"
+      ]
+    },
+    {
+      "id": "6c6a3f6a-0222-42a5-aa6b-bc609a83fbed",
+      "nome": "Vaso Gomos",
+      "de": "Vaso",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso.webp",
+      "fotos": []
+    },
+    {
+      "id": "d17489b4-c70a-4067-bf56-fade99ad9171",
+      "nome": "Vaso Faceta",
+      "de": "Vaso 2",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-2.webp",
+      "fotos": []
+    },
+    {
+      "id": "23a5ae94-f701-4754-ab92-b080e3115006",
+      "nome": "Vaso Pétala",
+      "de": "Vaso 3",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-3.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-3-foto-2.webp"
+      ]
+    },
+    {
+      "id": "622d8c06-dead-4da8-9c22-3a18eff1b2de",
+      "nome": "Vaso Coluna",
+      "de": "Vaso 4",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-4.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-4-foto-2.webp"
+      ]
+    },
+    {
+      "id": "bbc5e7ab-43ba-4016-a16c-d955dd552c9e",
+      "nome": "Vaso Axis",
+      "de": "Vaso Axis",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-axis.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-axis-foto-2.webp",
+        "/fotos/vasos-vaso-axis-foto-3.webp"
+      ]
+    },
+    {
+      "id": "2ad92a0a-c270-4a89-83ce-3ccb46276274",
+      "nome": "Vaso Brisa",
+      "de": "Vaso Brisa",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-brisa.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-brisa-foto-2.webp",
+        "/fotos/vasos-vaso-brisa-foto-3.webp"
+      ]
+    },
+    {
+      "id": "daf4b508-d131-43e8-bf66-08935ffe30f2",
+      "nome": "Vaso Diamante",
+      "de": "Vaso Diamante",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-diamante.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-diamante-foto-2.webp",
+        "/fotos/vasos-vaso-diamante-foto-3.webp"
+      ]
+    },
+    {
+      "id": "a3c094e7-bec8-46e0-9809-92c2f75685e8",
+      "nome": "Vaso Diara",
+      "de": "Vaso Diara",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-diara.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-diara-foto-2.webp",
+        "/fotos/vasos-vaso-diara-foto-3.webp"
+      ]
+    },
+    {
+      "id": "cdceadb6-a25c-4a64-b074-0ba8a484326a",
+      "nome": "Vaso Encastra",
+      "de": "Vaso Encastra",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-encastra.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-encastra-foto-2.webp",
+        "/fotos/vasos-vaso-encastra-foto-3.webp"
+      ]
+    },
+    {
+      "id": "8592c392-9785-46ac-a19f-1b2fc289f0b4",
+      "nome": "Vaso Fiorent",
+      "de": "Vaso Fiorent",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-fiorent.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-fiorent-foto-2.webp",
+        "/fotos/vasos-vaso-fiorent-foto-3.webp"
+      ]
+    },
+    {
+      "id": "f43bc523-6d39-4383-8f5e-d4dd1b63e950",
+      "nome": "Vaso Folha",
+      "de": "Vaso Folha",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-folha.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-folha-foto-2.webp",
+        "/fotos/vasos-vaso-folha-foto-3.webp"
+      ]
+    },
+    {
+      "id": "442f6743-5dce-4be9-baa0-028f4b2d5b0c",
+      "nome": "Vaso Lunara",
+      "de": "Vaso Lunara",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-lunara.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-lunara-foto-2.webp",
+        "/fotos/vasos-vaso-lunara-foto-3.webp"
+      ]
+    },
+    {
+      "id": "afeaa3c4-d9b2-4f5e-aab7-fdc31334694a",
+      "nome": "Vaso Prisma",
+      "de": "Vaso Moderno",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-moderno.webp",
+      "fotos": []
+    },
+    {
+      "id": "da11f582-b5b8-44d1-9d27-ba15b2b83a28",
+      "nome": "Vaso Orbis",
+      "de": "Vaso Orbis",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-orbis.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-orbis-foto-2.webp",
+        "/fotos/vasos-vaso-orbis-foto-3.webp"
+      ]
+    },
+    {
+      "id": "c43f0f3a-d958-47e6-990a-b641d60ba7d2",
+      "nome": "Vaso Serenidade",
+      "de": "Vaso Serenidade",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-serenidade.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-serenidade-foto-2.webp",
+        "/fotos/vasos-vaso-serenidade-foto-3.webp",
+        "/fotos/vasos-vaso-serenidade-foto-4.webp"
+      ]
+    },
+    {
+      "id": "0caff426-a4d1-4aa0-b3a4-0af041e27729",
+      "nome": "Vaso SilkFlow",
+      "de": "Vaso SilkFlow",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-silkflow.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-silkflow-foto-2.webp",
+        "/fotos/vasos-vaso-silkflow-foto-3.webp"
+      ]
+    },
+    {
+      "id": "325dd878-429d-4d14-b484-e2e33738d894",
+      "nome": "Vaso Trama",
+      "de": "Vaso Trama",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-trama.png",
+      "fotos": [
+        "/fotos/vasos-vaso-trama-foto-2.png",
+        "/fotos/vasos-vaso-trama-foto-3.png"
+      ]
+    },
+    {
+      "id": "e62ea7c3-8c62-4457-8a43-dfb6a34807ce",
+      "nome": "Vaso Trunklin",
+      "de": "Vaso Trunklin",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-trunklin.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-trunklin-foto-2.webp",
+        "/fotos/vasos-vaso-trunklin-foto-3.webp"
+      ]
+    },
+    {
+      "id": "e0590fa5-d21b-434d-b7e4-8abfec69b0b6",
+      "nome": "Vaso Arco Floral",
+      "de": "Vaso em forma de U com estampa floral",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-em-forma-de-u-com-estampa-floral.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-em-forma-de-u-com-estampa-floral-foto-2.webp",
+        "/fotos/vasos-vaso-em-forma-de-u-com-estampa-floral-foto-3.webp",
+        "/fotos/vasos-vaso-em-forma-de-u-com-estampa-floral-foto-4.webp",
+        "/fotos/vasos-vaso-em-forma-de-u-com-estampa-floral-foto-5.webp"
+      ]
+    },
+    {
+      "id": "b8b4aef3-84a3-4519-a97e-57ce0dcef5c5",
+      "nome": "Vaso Concha",
+      "de": "Vaso em formato de concha",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-em-formato-de-concha.webp",
+      "fotos": []
+    },
+    {
+      "id": "f1d4384e-b79d-4367-b8ba-30349c75ae60",
+      "nome": "Vaso Fita Infinita",
+      "de": "Vaso escultural espiral moderno",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-escultural-espiral-moderno.png",
+      "fotos": [
+        "/fotos/vasos-vaso-escultural-espiral-moderno-foto-2.png",
+        "/fotos/vasos-vaso-escultural-espiral-moderno-foto-3.png"
+      ]
+    },
+    {
+      "id": "8abc87b5-2171-42c8-aeaa-27529ebb4229",
+      "nome": "Vaso Espiral Bruma",
+      "de": "Vaso espiral 1",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-espiral-1.webp",
+      "fotos": []
+    },
+    {
+      "id": "80227cf8-d289-4599-8761-77f6a58373b4",
+      "nome": "Vaso Espiral Duna",
+      "de": "Vaso espiral 2",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-espiral-2.webp",
+      "fotos": []
+    },
+    {
+      "id": "f5b3c69c-15b9-4147-becb-1627159ec6e3",
+      "nome": "Vaso Espiral Órbita",
+      "de": "Vaso Espiral 3",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-espisal-3.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-espisal-3-foto-2.webp"
+      ]
+    },
+    {
+      "id": "abec226e-2437-4b85-aff7-da8d44164bf8",
+      "nome": "Vaso Espiral Chama",
+      "de": "Vaso Espiral 4",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-espisal-4.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-espisal-4-foto-2.webp"
+      ]
+    },
+    {
+      "id": "5b97484c-8018-4d55-92dd-7d78f186fa6d",
+      "nome": "Vaso Arco Canelado",
+      "de": "Vaso minimalista em U",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-minimalista-em-u.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-minimalista-em-u-foto-2.webp",
+        "/fotos/vasos-vaso-minimalista-em-u-foto-3.webp",
+        "/fotos/vasos-vaso-minimalista-em-u-foto-4.webp"
+      ]
+    },
+    {
+      "id": "ac3fb191-9f2f-4e7e-9496-3acefbce578c",
+      "nome": "Vaso Triangular",
+      "de": "Vaso triangular",
+      "categoria_id": "d84c72e3-af68-49de-a5ca-2859052e0e95",
+      "foto_url": "/produtos/vasos-vaso-triangular.webp",
+      "fotos": [
+        "/fotos/vasos-vaso-triangular-foto-2.webp",
+        "/fotos/vasos-vaso-triangular-foto-3.webp"
+      ]
+    },
+    {
+      "id": "9936bab1-d122-41c1-abb8-88b4dbd7be5f",
+      "nome": "Conjunto de Luminárias de Mesa",
+      "de": "Conjunto de Luminárias de Mesa",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/luminarias-conjunto-de-luminarias-de-mesa.webp",
+      "fotos": [
+        "/fotos/luminarias-conjunto-de-luminarias-de-mesa-foto-10.webp",
+        "/fotos/luminarias-conjunto-de-luminarias-de-mesa-foto-2.webp",
+        "/fotos/luminarias-conjunto-de-luminarias-de-mesa-foto-3.webp",
+        "/fotos/luminarias-conjunto-de-luminarias-de-mesa-foto-4.webp"
+      ],
+      "parcial": "Uma das cúpulas do conjunto"
+    },
+    {
+      "id": "48062809-584e-4df3-8c3a-a84e7c599618",
+      "nome": "Luminária de Parede Luar",
+      "de": "Grande Luminária de Parede Luar Iluminado",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/luminarias-grande-luminaria-de-parede-luar-iluminado.webp",
+      "fotos": [
+        "/fotos/luminarias-grande-luminaria-de-parede-luar-iluminado-foto-2.webp",
+        "/fotos/luminarias-grande-luminaria-de-parede-luar-iluminado-foto-3.webp"
+      ],
+      "parcial": "Um dos módulos do relevo lunar"
+    },
+    {
+      "id": "4bd836b7-6ff1-4c30-a768-bb7b518a09d2",
+      "nome": "Luminária Ariel",
+      "de": "Luminária Ariel",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/luminarias-luminaria-ariel.webp",
+      "fotos": [],
+      "nota": "Cúpula e base. Montagem ilustrativa com os componentes do modelo 3D."
+    },
+    {
+      "id": "d295715b-4e0f-41c9-8509-52b63f21a798",
+      "nome": "Luminária Ciclone",
+      "de": "Luminária Ciclone",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/luminarias-luminaria-ciclone.webp",
+      "fotos": [],
+      "parcial": "Corpo da luminária"
+    },
+    {
+      "id": "1f22e92c-9655-447c-be4a-462463eb6e07",
+      "nome": "Luminária Cogumelo Canelado",
+      "de": "Luminária Cogumelo Canelado",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/luminarias-luminaria-cogumelo-canelado.webp",
+      "fotos": [
+        "/fotos/luminarias-luminaria-cogumelo-canelado-foto-2.webp"
+      ]
+    },
+    {
+      "id": "19c3a673-2f30-4b02-b1f8-dee47860a046",
+      "nome": "Luminária Diamante",
+      "de": "Luminária Diamante",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/luminarias-luminaria-diamante.png",
+      "fotos": [],
+      "parcial": "Base da luminária"
+    },
+    {
+      "id": "c5905412-464b-4bd4-a4ca-d4b6fc6dc184",
+      "nome": "Luminária Lua com Base Ondulada",
+      "de": "Luminária Lua com Base Ondulada",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/luminarias-luminaria-lua-com-base-ondulada.webp",
+      "fotos": [
+        "/fotos/luminarias-luminaria-lua-com-base-ondulada-foto-2.webp"
+      ],
+      "nota": "Globo e suporte ondulado. Montagem ilustrativa com os componentes do modelo 3D."
+    },
+    {
+      "id": "615c0cc8-8f7e-4d4f-929d-f1a922313ea4",
+      "nome": "Luminária Zephyr",
+      "de": "Luminária Zephyr",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/luminarias-luminaria-zephyr.webp",
+      "fotos": [],
+      "parcial": "Corpo da luminária"
+    },
+    {
+      "id": "a30b9522-1fb5-473c-ae3f-719cd02c3387",
+      "nome": "Luminária Retrô Triangular",
+      "de": "Luminária retrô triangular",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/luminarias-luminaria-retro-triangular.webp",
+      "fotos": [
+        "/fotos/luminarias-luminaria-retro-triangular-foto-2.webp"
+      ],
+      "parcial": "Componente do conjunto para impressão"
+    },
+    {
+      "id": "de57acdb-eecc-4273-a086-d3185e94e710",
+      "nome": "Luminária Orbix Vintage",
+      "de": "Orbix Vintage",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/luminarias-orbix-vintage.webp",
+      "fotos": [],
+      "nota": "Cúpula e base. Montagem ilustrativa com os componentes do modelo 3D."
+    },
+    {
+      "id": "8ea88bb6-182e-40d4-837b-a7b8175ca5ba",
+      "nome": "Abajur Ondas",
+      "de": "abajur ondulado",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/luminarias-abajur-ondulado.webp",
+      "fotos": [
+        "/fotos/luminarias-abajur-ondulado-foto-2.webp",
+        "/fotos/luminarias-abajur-ondulado-foto-3.webp"
+      ]
+    },
+    {
+      "id": "a8ae4b8d-b6d1-4f81-997e-b56e5b8a58cd",
+      "nome": "Abajur Torção",
+      "de": "abajur ondulado 2",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/luminarias-abajur-ondulado-2.webp",
+      "fotos": []
+    },
+    {
+      "id": "2d3f9a9d-175e-417d-87a9-450011d8c899",
+      "nome": "Bulldog Inglês",
+      "de": "Buldog",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-buldog.webp",
+      "fotos": []
+    },
+    {
+      "id": "6c4f7dd3-992a-4f87-b6bf-89af41259343",
+      "nome": "Busto de Lobo",
+      "de": "Busto de Lobo",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-busto-de-lobo.webp",
+      "fotos": []
+    },
+    {
+      "id": "da7ca323-cc1d-45d4-8366-03d9ab915ec2",
+      "nome": "Busto de Lobo Celta",
+      "de": "Busto de Lobo com Entrelaçados Celtas e Runas",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-busto-de-lobo-com-entrelacados-celtas-e-runas.webp",
+      "fotos": [
+        "/fotos/animais-busto-de-lobo-com-entrelacados-celtas-e-runas-foto-2.webp",
+        "/fotos/animais-busto-de-lobo-com-entrelacados-celtas-e-runas-foto-3.webp"
+      ]
+    },
+    {
+      "id": "e9a08e8a-deda-4915-a37d-d902ded2ece9",
+      "nome": "Spitz Alemão",
+      "de": "Cachorro",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-cachorro.webp",
+      "fotos": [
+        "/fotos/animais-cachorro-foto-2.webp"
+      ]
+    },
+    {
+      "id": "0a985792-2203-42af-ae7e-01dbff971ae2",
+      "nome": "Camaleão",
+      "de": "Camaleão",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-camaleao.webp",
+      "fotos": [
+        "/fotos/animais-camaleao-foto-2.webp"
+      ]
+    },
+    {
+      "id": "70add468-1b06-4dbf-b862-bc23eef9824a",
+      "nome": "Cavalo Empinado",
+      "de": "Cavalo",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-cavalo.webp",
+      "fotos": []
+    },
+    {
+      "id": "4acc4cde-6228-48a3-af0e-b3414c40f4d3",
+      "nome": "Cavalo de Crina Longa",
+      "de": "Cavalo imponente de crina larga",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-cavalo-imponente-de-crina-larga.webp",
+      "fotos": []
+    },
+    {
+      "id": "2c0ec07b-fffe-4f14-8c7d-e4f1fe28b990",
+      "nome": "Cavalos em Disputa",
+      "de": "Cavalos em disputa",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-cavalos-em-disputa.webp",
+      "fotos": []
+    },
+    {
+      "id": "27db96c8-c160-4739-b925-7d6be873f139",
+      "nome": "Coruja",
+      "de": "Coruja",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-coruja.webp",
+      "fotos": []
+    },
+    {
+      "id": "3cb39a64-7b41-4b29-92fb-c836da3938ce",
+      "nome": "Elefante Minimalista",
+      "de": "Elefante Minimalista",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-elefante-minimalista.webp",
+      "fotos": []
+    },
+    {
+      "id": "576556f8-5cd9-4c3c-8698-644218678a27",
+      "nome": "Leão em Alerta",
+      "de": "Escultura Leão",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-escultura-leao.webp",
+      "fotos": []
+    },
+    {
+      "id": "effaace7-4bb2-4b73-b62e-eb27b1a61668",
+      "nome": "Águia de Asas Abertas",
+      "de": "Escultura Águia",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-escultura-aguia.webp",
+      "fotos": [
+        "/fotos/animais-escultura-aguia-foto-2.webp",
+        "/fotos/animais-escultura-aguia-foto-3.webp"
+      ]
+    },
+    {
+      "id": "0ae319ad-b76f-4191-8b37-a0a964fd5677",
+      "nome": "Águia em Pouso",
+      "de": "Escultura Águia 2",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-escultura-aguia-2.webp",
+      "fotos": []
+    },
+    {
+      "id": "02b5cc62-21de-489e-b354-cafdfd8de6ff",
+      "nome": "Águia sobre o Penhasco",
+      "de": "Escultura Águia 3",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-escultura-aguia-3.webp",
+      "fotos": []
+    },
+    {
+      "id": "32cfee1e-722c-4fa2-ab8c-be1d8612134e",
+      "nome": "Cavalo Clássico",
+      "de": "Estatueta Cavalo",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-estatueta-cavalo.webp",
+      "fotos": [
+        "/fotos/animais-estatueta-cavalo-foto-2.webp"
+      ]
+    },
+    {
+      "id": "833bd548-015a-444f-aae3-9a5afb5cb237",
+      "nome": "Cavalo Ascensão",
+      "de": "Estatueta Cavalo 2",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-estatueta-cavalo-2.webp",
+      "fotos": [
+        "/fotos/animais-estatueta-cavalo-2-foto-2.webp"
+      ]
+    },
+    {
+      "id": "d54f36e9-f709-49ae-a962-cc2a5159a500",
+      "nome": "Águia da Montanha",
+      "de": "Estátua Decorativa Detalhada Águia Majestosa sobre Rocha",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-estatua-decorativa-detalhada-aguia-majestosa-sobre-rocha.webp",
+      "fotos": [
+        "/fotos/animais-estatua-decorativa-detalhada-aguia-majestosa-sobre-rocha-foto-2.webp",
+        "/fotos/animais-estatua-decorativa-detalhada-aguia-majestosa-sobre-rocha-foto-3.webp"
+      ]
+    },
+    {
+      "id": "29212529-e43a-4acc-bf13-c0f086d9318c",
+      "nome": "Leão em Repouso",
+      "de": "Estátua Leão",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-estatua-leao.webp",
+      "fotos": []
+    },
+    {
+      "id": "c2de9438-b96a-4325-956e-00b7d53cd7f6",
+      "nome": "Gato Poligonal",
+      "de": "Gato Polígono",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-gato-poligono.webp",
+      "fotos": []
+    },
+    {
+      "id": "e5697102-61c6-4b00-8bbc-af1ea74f414c",
+      "nome": "Leão e Filhote",
+      "de": "Leão e filhote",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-leao-e-filhote.webp",
+      "fotos": [
+        "/fotos/animais-leao-e-filhote-foto-2.webp",
+        "/fotos/animais-leao-e-filhote-foto-3.webp"
+      ]
+    },
+    {
+      "id": "10acc48a-7f81-461d-b450-80b49108a135",
+      "nome": "Lobo da Floresta",
+      "de": "Lobo",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-lobo.webp",
+      "fotos": []
+    },
+    {
+      "id": "90021ee3-4907-45a3-bbc9-accbc526122c",
+      "nome": "Lobo da Tundra",
+      "de": "Lobo 2",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-lobo-2.webp",
+      "fotos": [
+        "/fotos/animais-lobo-2-foto-2.webp"
+      ]
+    },
+    {
+      "id": "f47161f1-4035-42ad-a8d8-e157ad43de67",
+      "nome": "Lobo Entalhado",
+      "de": "Lobo Estiloso",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-lobo-estiloso.webp",
+      "fotos": [
+        "/fotos/animais-lobo-estiloso-foto-2.webp",
+        "/fotos/animais-lobo-estiloso-foto-3.webp"
+      ]
+    },
+    {
+      "id": "812149bd-8fa1-4ff6-a52d-88cab4cd4911",
+      "nome": "Puma",
+      "de": "Puma",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/animais-puma.webp",
+      "fotos": [
+        "/fotos/animais-puma-foto-2.webp",
+        "/fotos/animais-puma-foto-3.webp"
+      ]
+    },
+    {
+      "id": "ff64fa14-9b6f-4c10-845c-1cc0bffaaf44",
+      "nome": "Anjo de Asas Abertas",
+      "de": "Anjo",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-anjo.webp",
+      "fotos": []
+    },
+    {
+      "id": "0bba9f45-32ca-4619-bc02-4041f7a89f79",
+      "nome": "Busto de Cleópatra",
+      "de": "Busto Cleópatra",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-busto-cleopatra.webp",
+      "fotos": [
+        "/fotos/estatuas-busto-cleopatra-foto-2.webp"
+      ]
+    },
+    {
+      "id": "859e886e-07ba-49ff-8612-05d6453336ce",
+      "nome": "Busto de Faraó",
+      "de": "Busto Faraó",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-busto-farao.webp",
+      "fotos": [
+        "/fotos/estatuas-busto-farao-foto-2.webp"
+      ]
+    },
+    {
+      "id": "10c2a0b7-c028-47a4-b3a1-56090bea8b05",
+      "nome": "Busto de Atena",
+      "de": "Busto deusa Atena",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-busto-deusa-atena.webp",
+      "fotos": [
+        "/fotos/estatuas-busto-deusa-atena-foto-3.webp"
+      ]
+    },
+    {
+      "id": "0c83f69f-e1fd-4df7-b331-92d40d198891",
+      "nome": "Casal em Abraço",
+      "de": "Casal",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-casal.webp",
+      "fotos": []
+    },
+    {
+      "id": "b149b349-c6b3-40dd-bb14-13f767290c5e",
+      "nome": "Cristo Crucificado",
+      "de": "Cristo Crucificado",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-cristo-crucificado.webp",
+      "fotos": []
+    },
+    {
+      "id": "cf709aff-af21-4521-9e55-59733af9d574",
+      "nome": "Escultura Duas Faces",
+      "de": "Escultura Duas Faces",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-escultuta-duas-faces.webp",
+      "fotos": []
+    },
+    {
+      "id": "a9c6d142-abe9-4c9f-af87-d4e29962b84e",
+      "nome": "Busto Floral",
+      "de": "Estátua",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-estatua.webp",
+      "fotos": [
+        "/fotos/estatuas-estatua-foto-2.webp",
+        "/fotos/estatuas-estatua-foto-3.webp",
+        "/fotos/estatuas-estatua-foto-4.webp"
+      ]
+    },
+    {
+      "id": "fb04293b-ebcd-4403-ad65-de2a8b90701c",
+      "nome": "Legionário Romano",
+      "de": "Estátua Romana",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-estatua-romana.webp",
+      "fotos": [
+        "/fotos/estatuas-estatua-romana-foto-2.webp",
+        "/fotos/estatuas-estatua-romana-foto-3.webp",
+        "/fotos/estatuas-estatua-romana-foto-4.webp"
+      ]
+    },
+    {
+      "id": "676b5734-d59b-4f68-a657-f390da397f86",
+      "nome": "Busto Feminino Clássico",
+      "de": "Estátua busto feminino",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-estatua-busto-feminino.webp",
+      "fotos": [
+        "/fotos/estatuas-estatua-busto-feminino-foto-2.webp"
+      ]
+    },
+    {
+      "id": "a9326a30-9e4b-4072-a7fc-cf17292567db",
+      "nome": "Buda Sentado",
+      "de": "Estátua de Buda Sentado",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-estatua-de-buda-sentado.webp",
+      "fotos": [
+        "/fotos/estatuas-estatua-de-buda-sentado-foto-2.webp",
+        "/fotos/estatuas-estatua-de-buda-sentado-foto-3.webp",
+        "/fotos/estatuas-estatua-de-buda-sentado-foto-4.webp"
+      ]
+    },
+    {
+      "id": "977df5cb-aa37-4621-bb10-55b9a8cc4ede",
+      "nome": "Deusa Grega",
+      "de": "Estátua de Deusa Grega Antiga",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-estatua-de-deusa-grega-antiga.webp",
+      "fotos": []
+    },
+    {
+      "id": "7225b18b-f973-4283-98de-1e3b324b499e",
+      "nome": "Abraço Abstrato",
+      "de": "Estátua moderna",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-estatua-moderna.webp",
+      "fotos": []
+    },
+    {
+      "id": "6cc00f71-0c8c-40a2-bb73-f31a423b4d2c",
+      "nome": "Enlace",
+      "de": "In love",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-in-love.webp",
+      "fotos": []
+    },
+    {
+      "id": "87dda8ea-3f93-4e7d-a12f-548501048eaa",
+      "nome": "O Pensador",
+      "de": "O Pensador",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-o-pensador.webp",
+      "fotos": []
+    },
+    {
+      "id": "48d79d05-7f93-47bd-ab6e-0138723e5245",
+      "nome": "Via Crúcis",
+      "de": "Via Crucis",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-via-crucis.webp",
+      "fotos": []
+    },
+    {
+      "id": "e6b4104f-e591-4c23-ae02-204ec9960741",
+      "nome": "Nossa Senhora de Lourdes",
+      "de": "Imagem de Nossa Senhora de Lourdes",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-virdem-de-lourdes.webp",
+      "fotos": [
+        "/fotos/estatuas-virdem-de-lourdes-foto-2.webp",
+        "/fotos/estatuas-virdem-de-lourdes-foto-3.webp"
+      ]
+    },
+    {
+      "id": "f9e8f18e-53b7-41f7-a2c7-82df7f3b6e65",
+      "nome": "Zeus",
+      "de": "Zeus",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/estatuas-zeus.webp",
+      "fotos": [
+        "/fotos/estatuas-zeus-foto-2.webp",
+        "/fotos/estatuas-zeus-foto-3.webp"
+      ]
+    },
+    {
+      "id": "8f8da8a3-06c6-4018-99dd-07a65174411c",
+      "nome": "Quadro Café",
+      "de": "Café",
+      "categoria_id": "d464cc17-4cda-4bf9-8f77-71808c38fb1b",
+      "foto_url": "/produtos/quadros-cafe.webp",
+      "fotos": []
+    },
+    {
+      "id": "52c00bce-30be-47a3-a938-60bcd4537304",
+      "nome": "Quadro Quatro Elementos",
+      "de": "Elementos",
+      "categoria_id": "d464cc17-4cda-4bf9-8f77-71808c38fb1b",
+      "foto_url": "/produtos/quadros-elementos.webp",
+      "fotos": [],
+      "nota": "Quatro elementos. Montagem ilustrativa com os componentes do modelo 3D."
+    },
+    {
+      "id": "72a4aaaf-2be2-409f-be2a-ece684885fdb",
+      "nome": "Quadro Lobo e Lua",
+      "de": "Lobo",
+      "categoria_id": "d464cc17-4cda-4bf9-8f77-71808c38fb1b",
+      "foto_url": "/produtos/quadros-lobo.webp",
+      "fotos": []
+    },
+    {
+      "id": "90c09e1c-bcec-4720-ad09-943e0fa52efd",
+      "nome": "Quadro Lobo da Montanha",
+      "de": "Lobo com montanha ao fundo",
+      "categoria_id": "d464cc17-4cda-4bf9-8f77-71808c38fb1b",
+      "foto_url": "/produtos/quadros-lobo-com-montanha-ao-fundo.webp",
+      "fotos": []
+    },
+    {
+      "id": "e120ea7f-dd4c-480c-a7be-18885255d41e",
+      "nome": "Quadro Mapa-Múndi Hexagonal",
+      "de": "Mapa Mundi Hexagonal",
+      "categoria_id": "d464cc17-4cda-4bf9-8f77-71808c38fb1b",
+      "foto_url": "/produtos/quadros-mapa-mundi-hexagonal.webp",
+      "fotos": [],
+      "nota": "Doze módulos hexagonais. Montagem ilustrativa com os componentes do modelo 3D."
+    },
+    {
+      "id": "f0f31a5b-449a-47ba-828b-3187b45585ad",
+      "nome": "Quadro Cordilheira",
+      "de": "Montanhas",
+      "categoria_id": "d464cc17-4cda-4bf9-8f77-71808c38fb1b",
+      "foto_url": "/produtos/quadros-montanhas.webp",
+      "fotos": [],
+      "nota": "Três painéis. Montagem ilustrativa com os componentes do modelo 3D."
+    },
+    {
+      "id": "4ccba767-e67b-4119-9729-912e62142435",
+      "nome": "Quadro Horizontes",
+      "de": "Montanhas 2",
+      "categoria_id": "d464cc17-4cda-4bf9-8f77-71808c38fb1b",
+      "foto_url": "/produtos/quadros-montanhas-2.webp",
+      "fotos": [],
+      "nota": "Dois painéis. Montagem ilustrativa com os componentes do modelo 3D."
+    },
+    {
+      "id": "c320d68c-e9fd-4ae7-84c2-ecfa5a8e28f2",
+      "nome": "Quadro Mulheres Africanas",
+      "de": "Mulheres Africanas",
+      "categoria_id": "d464cc17-4cda-4bf9-8f77-71808c38fb1b",
+      "foto_url": "/produtos/quadros-muheres-africanas.webp",
+      "fotos": []
+    },
+    {
+      "id": "f9daa8f4-a3cb-4328-8303-18fc6ac5ec60",
+      "nome": "Quadro Pássaros",
+      "de": "Pássaros",
+      "categoria_id": "d464cc17-4cda-4bf9-8f77-71808c38fb1b",
+      "foto_url": "/produtos/quadros-passaros.webp",
+      "fotos": []
+    },
+    {
+      "id": "9a29d3f9-baf2-4f03-a610-deb670f61060",
+      "nome": "Organizador de Cápsulas Xícara",
+      "de": "Organizador Cápsulas de Café",
+      "categoria_id": "f9ea595c-40d0-46ea-b91f-74746c10b0cf",
+      "foto_url": "/produtos/organizadores-organizador-capsulas-de-cafe.webp",
+      "fotos": [],
+      "nota": "Corpo e base do organizador. Montagem ilustrativa com os componentes do modelo 3D."
+    },
+    {
+      "id": "6b95904c-e722-4e14-802c-444305bb89ee",
+      "nome": "Organizador de Algodão e Cotonetes",
+      "de": "Organizador Discos de Algodão e Cotonetes",
+      "categoria_id": "f9ea595c-40d0-46ea-b91f-74746c10b0cf",
+      "foto_url": "/produtos/organizadores-organizador-discos-de-algodao-e-cotonetes.webp",
+      "fotos": []
+    },
+    {
+      "id": "c31f50e0-09d1-4f5e-8f1e-1e590235e8d7",
+      "nome": "Suporte para Fones Curva",
+      "de": "Suporte HeadPhone",
+      "categoria_id": "f9ea595c-40d0-46ea-b91f-74746c10b0cf",
+      "foto_url": "/produtos/organizadores-suporte-headphone.webp",
+      "fotos": [],
+      "parcial": "Estrutura do suporte"
+    },
+    {
+      "id": "f71d8fb3-eecd-4d7c-a6a0-719b05772e90",
+      "nome": "Suporte para Fones Coluna",
+      "de": "Suporte HeadPhone 2",
+      "categoria_id": "f9ea595c-40d0-46ea-b91f-74746c10b0cf",
+      "foto_url": "/produtos/organizadores-suporte-headphone-2.webp",
+      "fotos": []
+    },
+    {
+      "id": "1a85f7f4-06d6-409c-a18f-b7a7b97f0fe4",
+      "nome": "Caixa Expositora de Whisky",
+      "de": "Caixa Expositora de Whisky",
+      "categoria_id": "a0779aee-96e2-4a01-b3b2-ef35e13fa367",
+      "foto_url": "/produtos/presentes-caixa-expositora-de-whisky.webp",
+      "fotos": [
+        "/fotos/presentes-caixa-expositora-de-whisky-foto-2.webp",
+        "/fotos/presentes-caixa-expositora-de-whisky-foto-3.webp",
+        "/fotos/presentes-caixa-expositora-de-whisky-foto-4.webp",
+        "/fotos/presentes-caixa-expositora-de-whisky-foto-5.webp"
+      ],
+      "parcial": "Base de LED sem a caixa"
+    },
+    {
+      "id": "6f976d06-b338-4630-b90c-4d0e711e0772",
+      "nome": "Cachepô Canelado",
+      "de": "Vaso Canaletato",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-canaletato.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-canaletato-foto-2.webp"
+      ]
+    },
+    {
+      "id": "59916721-4e90-4931-9e97-3fd3625989ee",
+      "nome": "Cachepô Triangular Grande",
+      "de": "Vaso de Plantas Triangular Grande Canelado",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-plantas-triangular-grande-canelado.webp",
+      "fotos": []
+    },
+    {
+      "id": "01fc0f30-d305-4780-bbaf-9f644f5663a5",
+      "nome": "Cachepô Bacia",
+      "de": "Vaso de plantas baixo",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-plantas-baixo.webp",
+      "fotos": []
+    },
+    {
+      "id": "764ef670-edfd-4786-b4c9-488101781f13",
+      "nome": "Cachepô Fluido",
+      "de": "Vaso de plantas com nervuras curvas e lisas",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-plantas-com-nervuras-curvas-e-lisas.webp",
+      "fotos": []
+    },
+    {
+      "id": "39b6f5c4-2fda-4109-adb8-a6cdf01bbdb1",
+      "nome": "Cachepô Cubo",
+      "de": "Vaso de plantas cúbico arredondado com nervuras",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-plantas-cubico-arredondado-com-nervuras.webp",
+      "fotos": []
+    },
+    {
+      "id": "a0197364-350f-4791-9b0f-b4da2297eb12",
+      "nome": "Cachepô Aurora",
+      "de": "Vaso de plantas moderno com nervuras",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-foto-3.webp"
+      ]
+    },
+    {
+      "id": "5160ca23-12d8-43a0-b51f-2fdcf5728cee",
+      "nome": "Cachepô Ritmo",
+      "de": "Vaso de plantas moderno com nervuras 2",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-2.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-2-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-2-foto-3.webp"
+      ]
+    },
+    {
+      "id": "deb4bf05-d484-467a-8474-97a46a6d641c",
+      "nome": "Cachepô Gota",
+      "de": "Vaso de plantas moderno com nervuras 3",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-3.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-3-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-3-foto-3.webp"
+      ]
+    },
+    {
+      "id": "7e0899ae-48c2-4c97-aba4-dda9fce499e1",
+      "nome": "Cachepô Arcos",
+      "de": "Vaso de plantas moderno com nervuras 4",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-4.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-4-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-4-foto-3.webp"
+      ]
+    },
+    {
+      "id": "c6847158-525a-4a58-a821-e482eee58d73",
+      "nome": "Cachepô Nascente",
+      "de": "Vaso de plantas moderno com nervuras 5",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-5.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-5-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-5-foto-3.webp",
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-5-foto-4.webp"
+      ]
+    },
+    {
+      "id": "fcc785c3-d7a6-48b1-9f93-31d9010173bd",
+      "nome": "Cachepô Estrias",
+      "de": "Vaso de plantas moderno com nervuras 6",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-6.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-6-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-6-foto-3.webp",
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-6-foto-4.webp"
+      ]
+    },
+    {
+      "id": "1a28e495-ba01-458e-9371-c85cda6fb614",
+      "nome": "Cachepô Pórtico",
+      "de": "Vaso de plantas moderno com nervuras 7",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-7.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-7-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-7-foto-3.webp",
+        "/fotos/vasos-de-plantas-vaso-de-plantas-moderno-com-nervuras-7-foto-4.webp"
+      ]
+    },
+    {
+      "id": "61a2a6e5-4f2e-455e-a603-01719b3e1513",
+      "nome": "Cachepô Ondas",
+      "de": "Vaso de plantas moderno ondulado",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-plantas-moderno-ondulado.webp",
+      "fotos": []
+    },
+    {
+      "id": "94e9fc40-0467-40c3-9c2e-fe3fb60b282d",
+      "nome": "Cachepô Tricô",
+      "de": "Vaso de tecido",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-tecido.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-de-tecido-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-de-tecido-foto-3.webp"
+      ]
+    },
+    {
+      "id": "2d0ef4c6-6cad-422e-918c-8276ceeb1aa3",
+      "nome": "Cachepô Argolas",
+      "de": "Vaso de tecido 2",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-tecido-2.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-de-tecido-2-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-de-tecido-2-foto-3.webp"
+      ]
+    },
+    {
+      "id": "9354780d-dcb4-4619-b8e2-5e88db59b80a",
+      "nome": "Cachepô Blocos",
+      "de": "Vaso de tecido 3",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-tecido-3.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-de-tecido-3-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-de-tecido-3-foto-3.webp"
+      ]
+    },
+    {
+      "id": "c1344e37-557f-462e-9eca-7aef38f8696b",
+      "nome": "Cachepô Crochê",
+      "de": "Vaso de tecido 4",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-tecido-4.webp",
+      "fotos": []
+    },
+    {
+      "id": "adf116bb-c159-4112-b17c-a1f0a162e494",
+      "nome": "Cachepô Matelassê",
+      "de": "Vaso de tecido 5",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-tecido-5.webp",
+      "fotos": []
+    },
+    {
+      "id": "88d65266-77af-4fe1-97df-d3d7beabe671",
+      "nome": "Cachepô Laçada",
+      "de": "Vaso de tecido 6",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-tecido-6.webp",
+      "fotos": []
+    },
+    {
+      "id": "fa8320ea-acae-49e6-afaf-87eb4d4533e8",
+      "nome": "Cachepô Malha",
+      "de": "Vaso de tecido 7",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-tecido-7.webp",
+      "fotos": []
+    },
+    {
+      "id": "da7342a2-922f-4567-b748-d760b17fe244",
+      "nome": "Cachepô Fios",
+      "de": "Vaso de tecido 8",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-tecido-8.webp",
+      "fotos": []
+    },
+    {
+      "id": "2ac0f570-e389-4b76-8b1b-983f03b9bb63",
+      "nome": "Cachepô Ponto Alto",
+      "de": "Vaso de tecido 9",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-de-tecido-9.webp",
+      "fotos": []
+    },
+    {
+      "id": "2535370e-e0e8-4c14-8db9-ddbffd40b834",
+      "nome": "Cachepô Torção",
+      "de": "Vaso design torcido",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-design-torcido.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-design-torcido-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-design-torcido-foto-3.webp"
+      ]
+    },
+    {
+      "id": "d0e90c63-ad7e-48b2-abb6-9c7fb224c11a",
+      "nome": "Cachepô Lótus",
+      "de": "Vaso estilo Moderno",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-estilo-moderno.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-estilo-moderno-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-estilo-moderno-foto-3.webp"
+      ]
+    },
+    {
+      "id": "ed73c6bf-b10a-4d45-8e88-21c1b05cf724",
+      "nome": "Cachepô Nimbo",
+      "de": "Vaso estilo Moderno 2",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-estilo-moderno-2.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-estilo-moderno-2-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-estilo-moderno-2-foto-3.webp"
+      ]
+    },
+    {
+      "id": "8674a6cb-6b03-4960-be5d-26330d7b21ed",
+      "nome": "Cachepô Retangular com Suporte",
+      "de": "Vaso retangular com suporte",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-retangular-com-suporte.webp",
+      "fotos": [],
+      "parcial": "Componentes do suporte na posição de impressão"
+    },
+    {
+      "id": "27abc5dd-ee9c-43b9-a173-784810186e57",
+      "nome": "Cachepô Chevron",
+      "de": "Vaso zig-zag",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-zig-zag.webp",
+      "fotos": [
+        "/fotos/vasos-de-plantas-vaso-zig-zag-foto-2.webp",
+        "/fotos/vasos-de-plantas-vaso-zig-zag-foto-3.webp"
+      ]
+    },
+    {
+      "id": "cd0ee31d-11fa-495e-8189-17767d735c38",
+      "nome": "Cachepô Zigue-Zague",
+      "de": "Vaso zig-zag 2",
+      "categoria_id": "0905084d-ae8f-49e0-b641-5a7930152883",
+      "foto_url": "/produtos/vasos-de-plantas-vaso-zig-zag-2.webp",
+      "fotos": []
+    },
+    {
+      "id": "d6b40843-d532-45d4-a437-c5cc838dc652",
+      "nome": "Gato Zen",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/extra-0.jpg",
+      "fotos": []
+    },
+    {
+      "id": "09c48920-9636-47a3-b104-8ebc55b3060b",
+      "nome": "Tigela com gato",
+      "categoria_id": "dc634cab-ff79-408a-80a8-5ae335548bf7",
+      "foto_url": "/produtos/extra-1.jpg",
+      "fotos": []
+    },
+    {
+      "id": "418fda19-ac9b-4314-88c1-2cc24a434628",
+      "nome": "Porta-lápis Dinossauro",
+      "categoria_id": "f9ea595c-40d0-46ea-b91f-74746c10b0cf",
+      "foto_url": "/produtos/extra-3.jpg",
+      "fotos": []
+    },
+    {
+      "id": "64a6d2a8-fc98-46f7-8b00-cb5231a37076",
+      "nome": "Descanso para utensílios",
+      "categoria_id": "dc634cab-ff79-408a-80a8-5ae335548bf7",
+      "foto_url": "/produtos/extra-4.jpg",
+      "fotos": []
+    },
+    {
+      "id": "c6eadbd3-cdf2-4df0-9654-3387b5d16ec2",
+      "nome": "Aparador de livros Mãos",
+      "categoria_id": "f9ea595c-40d0-46ea-b91f-74746c10b0cf",
+      "foto_url": "/produtos/extra-6.jpg",
+      "fotos": []
+    },
+    {
+      "id": "3fddb393-bf14-49bc-94a6-57108d0b47b8",
+      "nome": "Luminária Terra",
+      "categoria_id": "e010056c-9775-4538-bb81-687d909af79c",
+      "foto_url": "/produtos/extra-8.jpg",
+      "fotos": [],
+      "parcial": "Globo terrestre sem a base"
+    },
+    {
+      "id": "cb35a518-d51c-46e6-85dc-2f49de5ca05a",
+      "nome": "Porta-chaves de Parede",
+      "categoria_id": "f9ea595c-40d0-46ea-b91f-74746c10b0cf",
+      "foto_url": "/produtos/extra-9.jpg",
+      "fotos": [],
+      "parcial": "Estrutura triangular sem os acessórios"
+    },
+    {
+      "id": "b2b5f9aa-8a41-44a7-8184-afd4f2a6978e",
+      "nome": "Árvore de Natal Clássica",
+      "categoria_id": "49f0df24-0817-4194-9714-cae39e01c0f3",
+      "foto_url": "/produtos/lote7-0.jpg",
+      "fotos": [],
+      "nota": "Árvore vazada com arabescos e uma estrela no topo."
+    },
+    {
+      "id": "d6739592-24b8-47c7-a044-cd02bcfde03f",
+      "nome": "Árvore de Natal em Zigue-Zague",
+      "categoria_id": "49f0df24-0817-4194-9714-cae39e01c0f3",
+      "foto_url": "/produtos/lote7-1.jpg",
+      "fotos": [],
+      "nota": "Uma única linha em zigue-zague desenha a árvore e a estrela."
+    },
+    {
+      "id": "2ef8a762-dfc0-494d-b468-226bbfd7cb27",
+      "nome": "Urso com encaixe para bombom",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/lote7-2.jpg",
+      "fotos": [],
+      "nota": "A abertura na barriga do urso recebe o bombom. Consulte a medida do encaixe."
+    },
+    {
+      "id": "feeae830-39c0-466b-93ad-7aaefeb2d5ef",
+      "nome": "Chaveiro Luva de boxe",
+      "categoria_id": "62263832-89a1-45ad-8d85-45545f5e52fb",
+      "foto_url": "/produtos/lote7-3.jpg",
+      "fotos": [],
+      "nota": "Uma luva em miniatura com alça para argola."
+    },
+    {
+      "id": "f0f0360b-979f-4f43-bb2e-9d88f3d61936",
+      "nome": "Porta-vela Luz Serena",
+      "categoria_id": "dc634cab-ff79-408a-80a8-5ae335548bf7",
+      "foto_url": "/produtos/lote7-4.jpg",
+      "fotos": [],
+      "nota": "Base com dobras em relevo para decoração com vela de LED."
+    },
+    {
+      "id": "b9e9617c-e46f-4a3d-a600-8a388d5306fe",
+      "nome": "Porta-canetas Contorno",
+      "categoria_id": "f9ea595c-40d0-46ea-b91f-74746c10b0cf",
+      "foto_url": "/produtos/lote7-5.jpg",
+      "fotos": [],
+      "nota": "Porta-canetas com cavidades distribuídas ao longo da silhueta."
+    },
+    {
+      "id": "c04451d1-9469-4811-89e6-dbdb4b94f284",
+      "nome": "Apoio para hashis",
+      "categoria_id": "dc634cab-ff79-408a-80a8-5ae335548bf7",
+      "foto_url": "/produtos/lote7-6.jpg",
+      "fotos": [],
+      "nota": "Encaixe em formato de coração para unir os palitos."
+    },
+    {
+      "id": "19dd4471-1294-44bc-acbe-b175a23a9802",
+      "nome": "Porta-objetos Cão",
+      "categoria_id": "f9ea595c-40d0-46ea-b91f-74746c10b0cf",
+      "foto_url": "/produtos/lote7-7.jpg",
+      "fotos": [],
+      "nota": "A boca aberta do cão forma o compartimento."
+    },
+    {
+      "id": "1aa87cb4-ee9c-4e5b-bb79-836557ca7bfa",
+      "nome": "Enfeite Floco de Neve",
+      "categoria_id": "49f0df24-0817-4194-9714-cae39e01c0f3",
+      "foto_url": "/produtos/lote7-8.jpg",
+      "fotos": [],
+      "nota": "A moldura com flocos deixa o centro livre para personalização."
+    },
+    {
+      "id": "e39fef18-a250-4023-9213-79e8d338e548",
+      "nome": "Tábua para nhoque",
+      "categoria_id": "dc634cab-ff79-408a-80a8-5ae335548bf7",
+      "foto_url": "/produtos/lote7-9.jpg",
+      "fotos": [],
+      "nota": "Superfície canelada com cabo. Consulte o material e a adequação ao uso pretendido."
+    },
+    {
+      "id": "d425977c-4752-49e5-8d9a-a64b28e54be6",
+      "nome": "Nicho hexagonal",
+      "categoria_id": "f9ea595c-40d0-46ea-b91f-74746c10b0cf",
+      "foto_url": "/produtos/lote7-10.jpg",
+      "fotos": [],
+      "nota": "Módulo de parede para expor miniaturas."
+    },
+    {
+      "id": "957279e9-77b6-4091-a462-05894e0ee293",
+      "nome": "Clara de O Quebra-Nozes",
+      "categoria_id": "49f0df24-0817-4194-9714-cae39e01c0f3",
+      "foto_url": "/produtos/lote7-11.jpg",
+      "fotos": [],
+      "nota": "Vestido e coroa em relevo para compor a cena do Quebra-Nozes."
+    },
+    {
+      "id": "75231f7d-ac7b-497a-9b1b-ea56dfdd570f",
+      "nome": "Rei dos Ratos de O Quebra-Nozes",
+      "categoria_id": "49f0df24-0817-4194-9714-cae39e01c0f3",
+      "foto_url": "/produtos/lote7-12.jpg",
+      "fotos": [],
+      "nota": "Personagem com coroa e bigodes. Integra a série do Quebra-Nozes."
+    },
+    {
+      "id": "862c7a6e-e6e5-4e20-9a8f-52e815cf8dc8",
+      "nome": "Soldado Quebra-Nozes",
+      "categoria_id": "49f0df24-0817-4194-9714-cae39e01c0f3",
+      "foto_url": "/produtos/lote7-13.jpg",
+      "fotos": [],
+      "nota": "Soldadinho com cartola e bigode em relevo."
+    },
+    {
+      "id": "a91bf62d-1e4a-4156-8b48-f91aa1b7721e",
+      "nome": "Petisqueira Dinossauro",
+      "categoria_id": "dc634cab-ff79-408a-80a8-5ae335548bf7",
+      "foto_url": "/produtos/lote7-14.jpg",
+      "fotos": [],
+      "nota": "Dinossauro com espaço para acomodar um recipiente separado."
+    },
+    {
+      "id": "186f5262-1bfe-4b7e-9753-6ca76638af4c",
+      "nome": "Enfeite de Natal com laço",
+      "categoria_id": "49f0df24-0817-4194-9714-cae39e01c0f3",
+      "foto_url": "/produtos/lote7-15.jpg",
+      "fotos": [],
+      "nota": "Enfeite pendente com laço e área para personalização."
+    },
+    {
+      "id": "53819c17-c7af-4d65-9323-d2958e131d9a",
+      "nome": "Suporte de controle remoto",
+      "categoria_id": "f9ea595c-40d0-46ea-b91f-74746c10b0cf",
+      "foto_url": "/produtos/lote7-17.jpg",
+      "fotos": [],
+      "nota": "Suporte de parede com abertura central para acomodar o controle."
+    },
+    {
+      "id": "64485f9d-980f-4762-a760-3f3013280394",
+      "nome": "Incensário Serpente",
+      "categoria_id": "dc634cab-ff79-408a-80a8-5ae335548bf7",
+      "foto_url": "/produtos/lote7-18.jpg",
+      "fotos": [],
+      "nota": "Escultura de serpente com base em espiral. Consulte o material antes de definir o uso."
+    },
+    {
+      "id": "ca8626eb-f10d-43a2-ac06-1edf0ac9219a",
+      "nome": "Apoio de leitura",
+      "categoria_id": "dc634cab-ff79-408a-80a8-5ae335548bf7",
+      "foto_url": "/produtos/lote7-19.jpg",
+      "fotos": [],
+      "nota": "O anel central encaixa no polegar para manter as páginas abertas."
+    },
+    {
+      "id": "e067a61d-d2f9-40c1-92ed-6718e89b1f80",
+      "nome": "Cabeça de T-Rex",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/lote7-20.jpg",
+      "fotos": [],
+      "nota": "Cabeça de dinossauro com fundo plano para montagem na parede."
+    },
+    {
+      "id": "d445cde9-792d-4607-824a-683464adc451",
+      "nome": "Ursinho com coração",
+      "categoria_id": "62cb05a3-0075-43b3-a4dc-4c5e2e983c47",
+      "foto_url": "/produtos/lote7-21.jpg",
+      "fotos": [],
+      "nota": "Ursinho sentado com coração em relevo."
+    },
+    {
+      "id": "8fa4e882-5cb4-4685-810e-418102d62eaf",
+      "nome": "Buda tailandês",
+      "categoria_id": "adc28030-5609-4546-a854-f1b53e903a78",
+      "foto_url": "/produtos/lote7-22.jpg",
+      "fotos": [],
+      "nota": "Escultura de Buda sentado sobre uma base em camadas."
+    },
+    {
+      "id": "107f023d-df20-4037-83e8-2c4a058875c9",
+      "nome": "Mascote Dogão",
+      "categoria_id": "2635bfab-001c-45f9-a5c6-926007eb891e",
+      "foto_url": "/produtos/lote7-25.png",
+      "fotos": [],
+      "nota": "Mascote com uniforme e bola. Gire para ver os detalhes das costas."
+    },
+    {
+      "id": "8d1a1667-e369-4e3c-acfc-dd20114ff308",
+      "nome": "Mascote Tubarão",
+      "categoria_id": "2635bfab-001c-45f9-a5c6-926007eb891e",
+      "foto_url": "/produtos/lote7-26.webp",
+      "fotos": [],
+      "nota": "Tubarão com uniforme sobre uma base circular."
+    },
+    {
+      "id": "66c0f01a-b6eb-47b4-80ea-cac354ceeb7f",
+      "nome": "Chaveiro Ultra 3D",
+      "categoria_id": "62263832-89a1-45ad-8d85-45545f5e52fb",
+      "foto_url": "/produtos/lote7-28.png",
+      "fotos": [],
+      "nota": "Chaveiro com o símbolo da Ultra em relevo."
+    },
+    {
+      "id": "1b2ea868-5cb8-4172-9a99-90cffecd80e8",
+      "nome": "Chaveiro abridor A Adega",
+      "categoria_id": "62263832-89a1-45ad-8d85-45545f5e52fb",
+      "foto_url": "/produtos/lote7-29.png",
+      "fotos": [],
+      "nota": "Modelo de referência para brindes personalizados."
+    },
+    {
+      "id": "ba189a99-334b-429b-b0d6-755e74fe0068",
+      "nome": "Tampa para lata",
+      "categoria_id": "dc634cab-ff79-408a-80a8-5ae335548bf7",
+      "foto_url": "/produtos/lote7-31.jpg",
+      "fotos": [],
+      "nota": "Tampa com abertura para a lingueta. Confira a medida da lata."
+    },
+    {
+      "id": "7d39aa7a-40a8-41e7-8762-e53f578bab64",
+      "nome": "Polvo porta-copos",
+      "categoria_id": "dc634cab-ff79-408a-80a8-5ae335548bf7",
+      "foto_url": "/produtos/lote7-32.jpg",
+      "fotos": [],
+      "nota": "Os tentáculos formam a base ao redor do suporte central."
+    },
+    {
+      "id": "a4150c48-f948-4cb1-a0e4-3ad3a65b9254",
+      "nome": "Cabideiro horizontal",
+      "categoria_id": "f9ea595c-40d0-46ea-b91f-74746c10b0cf",
+      "foto_url": "/produtos/lote7-33.jpg",
+      "fotos": [],
+      "nota": "Cabideiro de parede com ganchos integrados."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 'use client'
 import { createContext, useContext, useEffect, useState } from 'react'
-import type { Produto } from './supabase'
+import { sobConsulta, type Produto } from './supabase'
 
 export type CartItem = { produto: Produto; qtd: number; opcoes?: string }
 // cada linha é única por produto + opções escolhidas (combos)
@@ -23,6 +23,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => { if (loaded) localStorage.setItem('ultra3d_cart', JSON.stringify(items)) }, [items, loaded])
 
   const add = (p: Produto, opcoes?: string) => setItems(it => {
+    if (sobConsulta(p)) return it
     const id = linhaId(p.id, opcoes)
     const e = it.find(x => linhaId(x.produto.id, x.opcoes) === id)
     return e ? it.map(x => linhaId(x.produto.id, x.opcoes) === id ? { ...x, qtd: x.qtd + 1 } : x) : [...it, { produto: p, qtd: 1, opcoes }]

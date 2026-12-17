@@ -1,4 +1,5 @@
 'use client'
+import { sobConsulta } from '@/lib/supabase'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase, brl, type Produto, type Categoria } from '@/lib/supabase'
 
@@ -515,7 +516,7 @@ function Custos() {
 
   const calcCusto = (p: Produto) => calcularCusto(cfg, Number(p.peso_g), Number(p.tempo_impressao_h))
   const sugerido = (p: Produto) => cfg ? Math.max(1, Math.round(calcCusto(p) * Number(cfg.markup))) : 0
-  const margem = (p: Produto) => { const c = calcCusto(p); return c > 0 ? ((Number(p.preco) - c) / Number(p.preco)) * 100 : 0 }
+  const margem = (p: Produto) => { const c = calcCusto(p); return c > 0 && Number(p.preco) > 0 ? ((Number(p.preco) - c) / Number(p.preco)) * 100 : 0 }
 
   async function salvarCfg() {
     if (!cfg) return
@@ -1024,7 +1025,7 @@ function NovoPedido({ produtos, impressoras, onClose, onSalvo, pedido }: { produ
               <div className="mt-1 rounded-lg border border-[#15153f]/10 bg-white divide-y divide-[#15153f]/5">
                 {filtrados.map(p => (
                   <button key={p.id} onClick={() => addProduto(p)} className="w-full text-left px-3 py-2 text-sm hover:bg-[#faf9f5] flex justify-between">
-                    <span>{p.nome}</span><span className="text-[#333389] font-semibold">{brl(p.preco)}</span>
+                    <span>{p.nome}</span><span className="text-[#333389] font-semibold">{sobConsulta(p) ? 'Sob consulta' : brl(p.preco)}</span>
                   </button>
                 ))}
                 {!filtrados.length && <div className="px-3 py-2 text-sm text-[#15153f]/40">nada encontrado</div>}
@@ -1279,7 +1280,7 @@ function Catalogo({ dono }: { dono: boolean }) {
             </div>
             <div className="p-3">
               <p className="font-bold text-sm text-[#15153f] leading-tight line-clamp-2">{p.nome}</p>
-              <p className="text-[#333389] font-black mt-1">{brl(p.preco)}</p>
+              <p className="text-[#333389] font-black mt-1">{sobConsulta(p) ? 'Sob consulta' : brl(p.preco)}</p>
               <div className="flex items-center gap-2 mt-2 text-[11px]">
                 <button onClick={() => abrirEditar(p)} className="font-semibold text-[#333389]">editar</button>
                 <button onClick={() => alternarAtivo(p)} className="font-semibold text-[#15153f]/50">{p.ativo ? 'ocultar' : 'ativar'}</button>
@@ -1316,6 +1317,7 @@ function Catalogo({ dono }: { dono: boolean }) {
 
             <div className="grid grid-cols-2 gap-2 mb-2">
               <label className="text-xs font-semibold text-[#15153f]/60">Preço (R$)
+                <small className="block">Sob consulta até preencher preço, peso e as três medidas de envio.</small>
                 <input type="number" min={0} step={0.01} value={form.preco} onChange={e => up({ preco: e.target.value })}
                   className="w-full mt-1 px-3 py-2 border border-[#15153f]/10 rounded-lg text-sm" />
               </label>

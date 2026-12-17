@@ -40,3 +40,7 @@ export const brl = (n: number | null | undefined) =>
 
 /** true quando o produto controla estoque e está zerado. estoque null = sob encomenda. */
 export const esgotado = (p: Produto) => p.estoque != null && p.estoque <= 0
+
+export function sobConsulta(p: Pick<Produto, 'preco'|'peso_g'|'comprimento_cm'|'largura_cm'|'altura_cm'>) {
+  return ![p.preco,p.peso_g,p.comprimento_cm,p.largura_cm,p.altura_cm].every(n => Number(n) > 0)
+}

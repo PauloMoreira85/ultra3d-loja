@@ -1,3 +1,4 @@
+import { sobConsulta } from '@/lib/supabase'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabaseServer'
 import { gerarCobrancaPedido, type FormaCobranca } from '@/lib/asaas/cobranca'
@@ -36,7 +37,10 @@ export async function POST(req: Request) {
 
   // valida produtos + preços NO BANCO (não confia no cliente)
   const ids = [...new Set(b.itens.map(i => i.produto_id))]
-  const { data: prods } = await service.from('produtos').select('id, nome, preco, ativo').in('id', ids)
+  const { data: prods } = await service.from('produtos').select('id, nome, preco, ativo, peso_g, comprimento_cm, largura_cm, altura_cm').in('id', ids)
+  if (!prods || prods.length !== ids.length || prods.some(p => !p.ativo || sobConsulta(p))) {
+    return NextResponse.json({ error: 'Há produtos indisponíveis ou sob consulta no carrinho.' }, { status: 422 })
+  }
   const mapa = new Map((prods ?? []).map(p => [p.id, p]))
   const linhas = b.itens.map(i => {
     const p = mapa.get(i.produto_id)
